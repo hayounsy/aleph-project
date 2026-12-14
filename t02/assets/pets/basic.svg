@@ -1,0 +1,35 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 420 480" role="img" aria-label="기본 펫 · 달빛 토끼">
+<defs>
+ <linearGradient id="fur" x1=".2" x2=".8" y1="0" y2="1"><stop stop-color="#fffdf9"/><stop offset=".46" stop-color="#eef0fa"/><stop offset="1" stop-color="#c6c9e7"/></linearGradient>
+ <linearGradient id="shade" x1="0" x2="1" y1="0" y2="1"><stop stop-color="#eee5fb"/><stop offset="1" stop-color="#a8b3d9"/></linearGradient>
+ <linearGradient id="pink" x1="0" x2="1" y1="0" y2="1"><stop stop-color="#fcd5e7"/><stop offset="1" stop-color="#d391c7"/></linearGradient>
+ <radialGradient id="iris"><stop stop-color="#d4bbff"/><stop offset=".55" stop-color="#8173b9"/><stop offset="1" stop-color="#35315c"/></radialGradient>
+ <linearGradient id="collar" x1="0" x2="1" y1="0" y2="1"><stop stop-color="#8f8bc5"/><stop offset="1" stop-color="#50477f"/></linearGradient>
+ <radialGradient id="gem"><stop stop-color="#fff9cb"/><stop offset=".45" stop-color="#f4ce7c"/><stop offset="1" stop-color="#b58063"/></radialGradient>
+ <filter id="glow" x="-.3" y="-.3" width="1.6" height="1.6"><feGaussianBlur stdDeviation="5"/></filter>
+</defs>
+<ellipse cx="215" cy="453" rx="104" ry="13" fill="#3c365b" opacity=".19"/>
+<path d="M126 187C92 119 68 25 108 19c43-9 71 70 68 155Z" fill="url(#fur)" stroke="#aaa8cf" stroke-width="6"/>
+<path d="M138 166C107 91 99 38 116 39c23 1 44 68 42 132Z" fill="url(#pink)" opacity=".75"/>
+<path d="M271 187C301 103 317 22 282 18c-41-7-70 81-59 160Z" fill="url(#fur)" stroke="#aaa8cf" stroke-width="6"/>
+<path d="M255 163c27-76 34-129 19-128-21 1-42 78-40 132Z" fill="url(#pink)" opacity=".76"/>
+<path d="M304 353c55-28 77 8 49 30-25 21-51 3-53-18" fill="url(#fur)" stroke="#bab7d8" stroke-width="5"/>
+<ellipse cx="209" cy="351" rx="101" ry="94" fill="url(#shade)" stroke="#abb2ce" stroke-width="6"/>
+<path d="M126 328q79-42 171 4l12 34q-16 64-100 64-83 0-102-63Z" fill="url(#fur)"/>
+<ellipse cx="209" cy="236" rx="128" ry="119" fill="url(#fur)" stroke="#acaaca" stroke-width="7"/>
+<ellipse cx="110" cy="252" rx="30" ry="39" fill="#f5f0ff" opacity=".8"/>
+<ellipse cx="306" cy="252" rx="30" ry="39" fill="#f5f0ff" opacity=".8"/>
+<ellipse cx="163" cy="235" rx="22" ry="30" fill="#343352"/><ellipse cx="257" cy="235" rx="22" ry="30" fill="#343352"/>
+<ellipse cx="163" cy="233" rx="16" ry="24" fill="url(#iris)"/><ellipse cx="257" cy="233" rx="16" ry="24" fill="url(#iris)"/>
+<circle cx="155" cy="222" r="8" fill="#fff"/><circle cx="249" cy="222" r="8" fill="#fff"/>
+<circle cx="172" cy="243" r="4" fill="#e8eaff"/><circle cx="266" cy="243" r="4" fill="#e8eaff"/>
+<ellipse cx="129" cy="274" rx="22" ry="10" fill="#f5b4c8" opacity=".68"/><ellipse cx="286" cy="274" rx="22" ry="10" fill="#f5b4c8" opacity=".68"/>
+<path d="M198 260q12-8 24 0-1 13-12 13-10 0-12-13" fill="#bb829f"/>
+<path d="M210 270v10m0 0q-11 16-24 3m24-3q11 16 24 3" fill="none" stroke="#776b89" stroke-width="4" stroke-linecap="round"/>
+<path d="M143 323q64 20 132 0l11 32q-67 23-153 0Z" fill="url(#collar)" stroke="#d1b68d" stroke-width="4"/>
+<path d="M210 334l21 22-21 27-21-27Z" fill="url(#gem)" stroke="#f9e3ae" stroke-width="4"/>
+<path d="M210 345v22m-10-11h20" stroke="#fff5ca" stroke-width="2" opacity=".8"/>
+<ellipse cx="141" cy="426" rx="41" ry="21" fill="url(#fur)" stroke="#a5aacb" stroke-width="5"/><ellipse cx="275" cy="426" rx="41" ry="21" fill="url(#fur)" stroke="#a5aacb" stroke-width="5"/>
+<path d="M130 429l10-8m5 8 10-8m103 8 10-8m5 8 10-8" stroke="#c4c4dc" stroke-width="3" stroke-linecap="round"/>
+<path d="M209 130l5 12 13 5-13 5-5 12-5-12-13-5 13-5Z" fill="#fffbe6" opacity=".72"/>
+</svg>

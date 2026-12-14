@@ -1,0 +1,100 @@
+
+/* ARCANE GRID - Premium fantasy home & fitting room, 2026-12-14 */
+:root{--p-gold:#f8db9e;--p-violet:#c3a4ff;--p-line:rgba(237,205,158,.47)}
+body{background:linear-gradient(140deg,rgba(4,8,25,.77),rgba(12,8,36,.70)),url('assets/backgrounds/stage-16.webp') center/cover fixed!important;color:#f9f4ff}
+body:before{content:"";position:fixed;inset:0;pointer-events:none;z-index:-1;background:radial-gradient(ellipse at 46% 15%,rgba(154,125,235,.24),transparent 56%),linear-gradient(180deg,transparent 45%,#0d0a26c4);}
+body .shell{max-width:1680px!important;padding:11px 15px!important}
+header{align-items:center;margin:0 0 9px!important;padding:0 6px 6px;border-bottom:1px solid #c7a6e45c}
+header .eyebrow{font:700 10px Georgia,serif;letter-spacing:.26em;color:#f5d49a}header h1{font:700 clamp(24px,2.4vw,36px) Georgia,'Malgun Gothic',serif;letter-spacing:.06em;background:linear-gradient(90deg,#fbe1ae,#d6b9ff 65%,#fff);color:transparent;background-clip:text}
+header .subtitle{display:none}header .hud{font-size:12px}
+.account-bar{margin:3px 0 10px!important;border-radius:13px!important;background:linear-gradient(92deg,#151a3ced,#241538ea)!important;border-color:#d1b18374!important;box-shadow:0 4px 16px #060a227c,inset 0 1px #fff3!important}
+.account-bar button{min-height:32px;background:#2b254c;border:1px solid #c4a9cf6b;border-radius:8px;transition:filter .2s,border-color .2s}.account-bar button:hover{filter:brightness(1.16);border-color:var(--p-gold)}
+@media(min-width:1101px){
+ .setup:not(.hidden){height:min(730px,calc(100dvh - 130px))!important;min-height:570px;grid-template-columns:clamp(170px,15%,225px) minmax(380px,1fr) clamp(275px,25%,360px)!important;gap:13px!important;padding:13px!important;margin:5px auto!important;background:linear-gradient(110deg,#111731de,#1f1a40bf 65%,#111a36df)!important;box-shadow:0 20px 70px #0009,0 0 0 1px #c1a8ee57,inset 0 1px #f7e6c65c!important;border:1px solid #e3c49386!important;overflow:hidden!important}
+ .setup .home-quick-nav{border:1px solid var(--p-line);padding:13px 12px;background:linear-gradient(175deg,#191935ee,#1d2045ea 55%,#101d35ef);box-shadow:inset 0 0 27px #a283d311}
+ .setup .home-logo{font-size:clamp(23px,2.5vw,32px);letter-spacing:.055em;line-height:1.04;margin:10px 0 auto!important;padding:8px 0 28px;text-shadow:0 0 20px #fac9ac55}
+ .home-logo .home-logo-emblem{display:block;font-size:32px;color:#f8dfb4;margin-bottom:13px;text-shadow:0 0 16px #c7a5ff}
+ .home-logo small{display:block;margin-top:12px;font-size:8px;font-family:Arial,sans-serif;letter-spacing:.2em;color:#c6ade4}
+ .setup .home-quick-nav button{height:58px;min-height:51px;padding:7px 13px!important;margin-bottom:5px;text-align:left;font-size:14px!important;border-radius:11px!important;background:linear-gradient(115deg,#423766bb,#25294acc);border:1px solid #b9a2dc86;box-shadow:inset 0 1px #fff2,0 4px 13px #080c2833;color:#fef1de;transition:transform .18s,box-shadow .18s,background .18s}
+ .setup .home-quick-nav button:first-of-type{background:linear-gradient(125deg,#875b9b,#4e387c);border-color:#ffdb9abf;box-shadow:0 0 16px #b18df947}
+ .setup .home-quick-nav button:hover{transform:translateX(4px);border-color:#ffe3a4;box-shadow:0 0 16px #d4aeff4f}
+ .setup>.owner-lobby{border:1px solid #dec1a56e!important;padding:0!important;background:radial-gradient(ellipse at center,#a28dd22a,transparent 67%),#191d3b84!important;box-shadow:inset 0 0 28px #edd2fb15;overflow:hidden}
+ .setup .lobby-pet-stage{border:0!important;flex:1;min-height:340px!important;background:linear-gradient(180deg,#11132c03 35%,#17173595 100%),url('assets/backgrounds/stage-16.webp') center 48%/cover!important;border-radius:15px!important;isolation:isolate}
+ .setup .lobby-pet-stage:before{content:"";position:absolute;inset:0;pointer-events:none;background:radial-gradient(ellipse at 50% 47%,#c29aff55,transparent 36%),radial-gradient(circle at 23% 27%,#fff8 1px,transparent 3px),radial-gradient(circle at 76% 20%,#fff9 1px,transparent 3px),linear-gradient(180deg,#17132a39 0%,transparent 55%,#14132ab8 100%);z-index:0}
+ .setup .lobby-pet-stage:after{content:"";position:absolute;z-index:0;bottom:17%;left:50%;width:47%;height:9%;transform:translateX(-50%);border-radius:50%;border:2px solid #ffe3a9a8;box-shadow:0 0 23px #e9adff,0 0 55px #987efaaa,inset 0 0 28px #deacff63;background:radial-gradient(ellipse,#c7a3ff66,transparent);pointer-events:none}
+ .setup .lobby-pet-center{justify-content:center;gap:3px;overflow:visible}
+ .setup .lobby-pet-center .owner-home{height:min(61%,420px)!important;max-height:none!important;display:grid;place-items:center;filter:drop-shadow(0 15px 25px #0c093dbf)}
+ .setup .owner-home .pet-character{width:100%!important;height:100%!important;max-width:none!important;animation:premium-hover 3.1s ease-in-out infinite!important}
+ .setup .owner-home .pet-character img{height:100%!important;width:100%!important;object-fit:contain!important;filter:drop-shadow(0 9px 22px #12082fc4)!important}
+ .setup .lobby-pet-center strong{position:relative;z-index:2;font-size:clamp(17px,1.45vw,22px);letter-spacing:.04em;text-shadow:0 2px 8px #090721,0 0 12px #efc3fc}
+ .setup .lobby-pet-center>span{font-size:12px;color:#f0d7fc}
+ .setup .home-stage-label{position:absolute;top:18px;left:50%;transform:translateX(-50%);z-index:2;white-space:nowrap;font:700 11px Georgia,serif;letter-spacing:.23em;color:#ffe3ac;text-shadow:0 2px 12px #110e37}
+ .setup .lobby-pet-stage .pet-cycle{position:absolute;z-index:8;top:51%;transform:translateY(-50%);width:42px;height:54px;min-width:42px;background:#151531c9!important;border:1px solid #f3d3b8a6;color:#f8e6c4;font-size:26px;border-radius:13px}
+ .setup .lobby-pet-stage #petPrev{left:12px}.setup .lobby-pet-stage #petNext{right:12px}
+ .setup .lobby-details{min-height:104px;padding:10px 6px 11px;gap:4px;background:linear-gradient(180deg,#2d2148bb,#141b3cfa);border-top:1px solid #e2bdac56;width:100%}
+ .setup .lobby-details h3{font-size:14px;color:#f7dca8;letter-spacing:.035em}
+ .setup .owner-stats{font-size:12px;color:#e9d8f2}
+ .setup .lobby-shortcuts{gap:8px}.setup .lobby-shortcuts button{font-size:11px!important;min-height:30px!important;padding:4px 12px!important;border:1px solid #e1c49d80;color:#f9e7cb;border-radius:7px;background:#3a305b}
+ .setup>h2{font:700 25px Georgia,'Malgun Gothic',serif;color:#ffdfac;text-shadow:0 0 17px #d6b9ff5a;text-align:center;margin-top:12px!important}
+ .setup>.experiment-options{background:linear-gradient(150deg,#221d41df,#182344d9)!important;border:1px solid #ddbb9d83!important;padding:14px!important;border-radius:12px!important;box-shadow:inset 0 1px #f9e7d517}
+ .setup>.experiment-options label{font-size:12px;font-weight:800;color:#ffdfaa}.setup>.experiment-options select{background:#111c36;color:#f4edf9;border:1px solid #958ec1;border-radius:8px;padding:10px;font-size:13px}
+ .setup>.experiment-options span{font-size:11px;line-height:1.45;color:#cbbcd9}
+ .setup>p:not(.hint){border:1px solid #b9a5cc64;background:linear-gradient(90deg,#251d44bb,#18243fcc);padding:11px!important;font-size:12px!important}
+ .setup>.actions{gap:12px!important}.setup>.actions button{height:57px!important;border-radius:11px!important;background:linear-gradient(106deg,#7760b3,#ab87d1)!important;border:1px solid #ebcae4!important;font-size:15px!important;box-shadow:inset 0 1px #ffffff61,0 5px 14px #0f092a63;transition:transform .18s,filter .18s}
+ .setup>.actions button:hover{filter:brightness(1.13);transform:translateY(-2px)}
+ .setup>.actions #easyBtn{background:linear-gradient(105deg,#447b9d,#8670c9)!important}.setup>.actions #hardBtn{background:linear-gradient(105deg,#853d70,#bd6b8d)!important}
+ .setup>p.hint{font-size:11px;line-height:1.7;color:#d5c8ed;padding:5px}
+ .setup>#menuNote{background:#111931c7;color:#ebd1aa;border:1px solid #b7a08a50;padding:10px!important}
+}
+@keyframes premium-hover{0%,100%{transform:translateY(5px) rotate(-1deg)}50%{transform:translateY(-13px) rotate(1deg)}}
+/* Elevated fitting room to match the game's fantasy main menu. */
+.studio-dialog{width:min(1450px,98vw);background:linear-gradient(135deg,#151b3f,#20183a);border:1px solid #f3d5aeac;border-radius:19px;box-shadow:0 35px 110px #03051ee8,0 0 45px #a786e429}
+.studio-head{background:linear-gradient(90deg,#191b3ce8,#39234fdf),url('assets/backgrounds/stage-16.webp') center/cover;border-bottom:1px solid #f4d69a6a}
+.studio-head h2{font:700 27px Georgia,'Malgun Gothic',serif;color:#f9dcac;letter-spacing:.04em}
+.studio-head p{font-size:12px;color:#e2d3f2}.studio-layout{grid-template-columns:minmax(195px,18%) minmax(380px,1fr) minmax(210px,19%);gap:11px;padding:12px;max-height:none}
+.studio-profile,.studio-menu{border:1px solid #e8c99779;background:linear-gradient(150deg,#222342,#131d3e);box-shadow:inset 0 0 22px #efc3ff0e}
+.studio-center{border:1px solid #d6b9ec88;background:#202149}
+.studio-backdrop{background:radial-gradient(ellipse at 50% 70%,#d7acff42,transparent 54%),#232149}
+.studio-backdrop:before{opacity:.63;background-position:center 55%}
+.studio-magic-circle{bottom:7%;width:min(380px,73%);height:34px;border-color:#ffdeae;box-shadow:0 0 25px #e7a5ff,0 0 55px #e7a5ff66}
+.studio-preview-pet{width:min(390px,74%);height:min(360px,35vh);filter:drop-shadow(0 17px 20px #11083aa9)}
+.studio-tabs button{border-radius:10px;min-height:40px}.studio-tabs button.active{background:linear-gradient(110deg,#745aa7,#55417f);border-color:#ffe4af;box-shadow:0 0 13px #d3acff66}
+.studio-item{flex-basis:124px;min-height:110px;border-radius:12px;background:linear-gradient(150deg,#323258,#171e3f);border-color:#a899c7a3;transition:transform .17s,box-shadow .17s}
+.studio-item:hover{transform:translateY(-2px);box-shadow:0 5px 15px #03062488}.studio-item.selected{border-color:#fff1bf;box-shadow:0 0 16px #e9c6ff73}
+.studio-footer{border-top:1px solid #dfc19670;background:linear-gradient(90deg,#1c1938,#262042)}.studio-save{font-size:13px!important;box-shadow:0 0 14px #ffe1a44d}
+/* Combat board coherence: visual UI matches its enchanted terrain */
+.game>.side,.game>.bottom{background:linear-gradient(160deg,#211c3ceb,#121a36f3);border-color:#e6c99b79;box-shadow:0 9px 30px #07092477,inset 0 1px #ecd6b536}
+.game>.arena{border-color:#f3d9a995;box-shadow:0 9px 35px #060a2a9a,inset 0 0 23px #0b0f3277}
+.game .shop button{background:linear-gradient(155deg,#2e2b51,#152744);border-color:#cfb49b8d;box-shadow:inset 0 1px #f7e3b731;transition:transform .18s,border-color .18s}
+.game .shop button:hover{transform:translateY(-3px);border-color:#fce1a6}
+.game #fightBtn{background:linear-gradient(110deg,#cda66f,#f8dda5);color:#28203a;border:1px solid #fff1c6;box-shadow:0 0 16px #ecc08555}
+body.reduce-effects .setup .owner-home .pet-character{animation:none!important}
+@media(prefers-reduced-motion:reduce){.setup .owner-home .pet-character{animation:none!important}}
+@media(max-width:1100px){.setup .home-quick-nav{display:none}.studio-layout{grid-template-columns:180px minmax(240px,1fr)}}
+@media(max-width:750px){.setup .lobby-pet-stage{min-height:260px}.studio-layout{display:flex;flex-direction:column}.studio-profile{display:none}.studio-backdrop{min-height:275px}}
+/* 1366 viewport polish: artwork fills the central scene, not a narrow centered strip. */
+@media(min-width:1101px){
+ .setup:not(.hidden){height:min(700px,calc(100dvh - 158px))!important;min-height:0!important}
+ .setup .lobby-pet-stage{width:100%!important;align-self:stretch;min-width:0;min-height:0!important}
+ .setup .lobby-pet-center{width:100%!important;min-width:0!important;height:100%!important}
+ .setup .lobby-pet-center .owner-home{height:64%!important;width:min(75%,435px)!important;max-width:435px!important;max-height:370px!important}
+ .setup .lobby-pet-stage:after{bottom:17%;width:min(55%,380px)}
+ .setup .lobby-details{min-height:94px}
+}
+@media(min-width:1101px){
+ .setup .lobby-pet-center .owner-home{height:54%!important;max-height:315px!important;width:min(65%,365px)!important}
+ .setup .lobby-pet-center strong{margin-top:9px}
+}
+/* Keep the full pet visible in the 768px-height live dressing-room preview. */
+.studio-preview-pet{height:min(210px,24vh)!important;width:min(300px,60%)!important}
+.studio-backdrop{min-height:185px}
+.studio-pet-stage{min-height:0}
+.studio-center{justify-content:flex-end}
+@media(min-height:920px){.studio-preview-pet{height:270px!important;width:min(340px,65%)!important}}
+@media(min-width:1000px){
+ .studio-layout{height:min(48dvh,430px)!important}
+ .studio-backdrop{min-height:235px!important}
+ .studio-preview-pet{height:min(218px,26vh)!important;width:min(300px,58%)!important}
+}
+.studio-preview-pet>img{height:100%!important;max-height:100%!important;width:100%!important;max-width:100%!important;object-fit:contain!important}
+.studio-preview-pet>img{position:absolute!important;inset:0;display:block;width:100%!important;height:100%!important;min-height:0!important;max-height:100%!important;object-fit:contain!important}

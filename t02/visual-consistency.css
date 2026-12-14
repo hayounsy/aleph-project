@@ -1,0 +1,36 @@
+/* Visual identity: all playable heroes share the exact shop art file. */
+.game #board .cell.unit .portrait.portrait-art {
+  position:relative!important;
+  width:83%!important;
+  height:82%!important;
+  border:none!important;
+  background:transparent!important;
+  box-shadow:none!important;
+  overflow:visible!important;
+  border-radius:0!important;
+  filter:none!important;
+}
+.game #board .cell.unit .portrait.portrait-art img {
+  width:100%!important;
+  height:100%!important;
+  object-fit:cover!important;
+  object-position:center 15%!important;
+  border:0!important;
+  background:transparent!important;
+  border-radius:0!important;
+  filter:drop-shadow(0 2px 2px #11172fcc)!important;
+  -webkit-mask-image:radial-gradient(ellipse 86% 82% at 50% 40%,#000 42%,rgba(0,0,0,.96) 55%,transparent 98%)!important;
+  mask-image:radial-gradient(ellipse 86% 82% at 50% 40%,#000 42%,rgba(0,0,0,.96) 55%,transparent 98%)!important;
+}
+.game #bench button img {
+  width:68px!important;
+  height:71px!important;
+  object-fit:cover!important;
+  object-position:center 12%!important;
+  border:none!important;
+  background:transparent!important;
+  -webkit-mask-image:radial-gradient(ellipse 83% 82% at 50% 44%,#000 55%,transparent 99%)!important;
+  mask-image:radial-gradient(ellipse 83% 82% at 50% 44%,#000 55%,transparent 99%)!important;
+}
+.game #board .cell.enemy .portrait img {mask-image:none!important;-webkit-mask-image:none!important}
+body.reduce-effects .game #board .cell.unit .portrait.portrait-art img {transition:none!important}

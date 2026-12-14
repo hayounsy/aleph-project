@@ -1,0 +1,163 @@
+/* ARCANE GRID / final player-facing shop & transparent battlefield figurines
+ * The previous bottom row was only 150px tall, clipping 130px cards and the
+ * controls. This file is loaded last to make viewport accounting deterministic.
+ */
+.game>.bottom {
+  background:linear-gradient(166deg,#261d3fee,#111b37fb)!important;
+  border:1.5px solid #d9af73a6!important;
+  box-shadow:inset 0 1px #fff3,0 0 18px #5a3b9950!important;
+}
+.game>.bottom>.bar{min-height:32px!important;margin:0!important;gap:10px!important}
+.game>.bottom>.bar h2{font-size:clamp(17px,1.38vw,22px)!important;letter-spacing:.02em}
+.game>.bottom .shop-refresh-top,
+.game>.bottom .shop-clear-secondary{
+  min-height:30px!important;padding:5px 14px!important;border-radius:22px!important;
+  color:#ffe8b3!important;background:linear-gradient(160deg,#42325d,#252348)!important;
+  border:1px solid #c3a7e4!important;box-shadow:inset 0 1px #fff4!important;
+  font-weight:850!important;font-size:12px!important;flex:none;
+}
+.game>.bottom .shop-refresh-top{margin-left:auto;background:linear-gradient(150deg,#7c5529,#4b3661)!important;border-color:#ffd79d!important}
+.game>.bottom .shop-clear-secondary{margin-left:0}
+.game>.bottom .actions:empty{display:none!important}
+.game>.bottom .shop-odds{font-size:clamp(11px,.94vw,13px)!important;line-height:1.22!important;margin:0!important;white-space:normal;color:#f8e0ae!important}
+.game>.bottom>.hint{display:none!important}
+
+.game #shop{height:100%!important;min-height:0!important;flex:1 1 auto!important;display:grid!important;grid-template-columns:repeat(5,minmax(0,1fr))!important;gap:8px!important;padding:3px!important;overflow:visible!important;background:transparent!important;border:none!important;border-radius:0!important}
+.game #shop .stage-shop-card{
+  min-width:0!important;width:100%!important;height:100%!important;min-height:0!important;
+  display:block!important;position:relative!important;padding:0!important;overflow:hidden!important;
+  border:2px solid hsl(var(--race-h,225) var(--cost-sat,52%) 62%)!important;
+  border-radius:13px!important;
+  color:#fff9ec!important;
+  background:linear-gradient(145deg,#49406c,#1b253d)!important;
+  box-shadow:inset 0 0 0 1px #fee5ab52,0 4px 13px #090b276b!important;
+  clip-path:polygon(10px 0,calc(100% - 10px) 0,100% 10px,100% calc(100% - 10px),calc(100% - 10px) 100%,10px 100%,0 calc(100% - 10px),0 10px);
+  transition:transform .12s ease,filter .12s ease!important;
+}
+.game #shop .stage-shop-card:not(:disabled):hover{transform:translateY(-2px)!important;filter:brightness(1.15)!important}
+.game #shop .stage-shop-card .shop-portrait{
+  position:absolute!important;inset:0!important;z-index:0!important;
+  width:100%!important;height:100%!important;min-height:100%!important;
+  border:0!important;border-radius:0!important;
+  object-fit:cover!important;object-position:center 25%!important;
+  background:linear-gradient(150deg,#706699,#1c2346)!important;
+  filter:contrast(1.06) saturate(1.18)!important;box-shadow:none!important;
+}
+/* Readable title plate over the hero illustration. */
+.game #shop .stage-shop-card::after{
+  content:""!important;position:absolute!important;inset:0!important;z-index:1!important;
+  background:linear-gradient(0deg,#080e22fd 0%,#0f1839f0 26%,#0f18396b 45%,transparent 75%)!important;
+  pointer-events:none!important;
+}
+.game #shop .stage-shop-card::before{display:none!important}
+.game #shop .stage-shop-card strong{
+  position:absolute!important;bottom:29px!important;left:8px!important;right:8px!important;
+  z-index:3!important;display:block!important;margin:0!important;
+  text-align:center!important;white-space:nowrap!important;overflow:hidden!important;text-overflow:ellipsis!important;
+  font-size:clamp(13px,1.13vw,17px)!important;line-height:1.14!important;
+  color:#fff4e5!important;text-shadow:0 2px 4px #06071c,0 0 9px #080919!important;
+}
+.game #shop .stage-shop-card small{
+  position:absolute!important;bottom:8px!important;left:10px!important;right:70px!important;
+  z-index:3!important;display:block!important;margin:0!important;
+  text-align:left!important;white-space:nowrap!important;overflow:hidden!important;text-overflow:ellipsis!important;
+  font-size:clamp(11px,.91vw,13px)!important;color:#e6dcfa!important;
+}
+.game #shop .stage-shop-card .cost{
+  position:absolute!important;bottom:6px!important;right:8px!important;z-index:3!important;
+  padding:2px 9px!important;border:1px solid #ffdf92b0!important;border-radius:30px!important;
+  color:#ffefa9!important;background:#50382cf2!important;font-weight:900!important;
+  font-size:clamp(11px,.94vw,14px)!important;line-height:1.4!important;
+}
+.game #shop .tactical-race-badge,.game #shop .tactical-cost-pip{
+  z-index:3!important;top:8px!important;line-height:1.15!important;
+  padding:5px 9px!important;border-radius:20px!important;font-size:clamp(11px,.88vw,13px)!important;
+  box-shadow:0 1px 8px #05071f9e!important;
+}
+.game #shop .tactical-race-badge{left:7px!important;border:1px solid hsl(var(--race-h,225) 90% 70%)!important;background:#121832ec!important}
+.game #shop .tactical-cost-pip{right:7px!important;background:hsl(var(--race-h,225) var(--cost-sat,60%) 39%/.92)!important}
+.game #shop .stage-shop-card:disabled{opacity:.57!important}
+.game #shop .stage-shop-card:not(:disabled){opacity:1!important}
+
+/* A true alpha-cut figurine for all combat units, kept separate from portrait art.
+ * The original costume art remains in the shop, gallery and collection previews. */
+.game #board .cell .portrait,
+.game #board .cell .portrait-art{
+  width:77%!important;height:72%!important;min-height:0!important;min-width:0!important;
+  overflow:visible!important;border:0!important;border-radius:0!important;
+  background:none!important;box-shadow:none!important;
+  filter:drop-shadow(0 3px 2px #060d20c8) drop-shadow(0 0 5px #e0cbff7b)!important;
+}
+.game #board .cell .portrait img{
+  width:100%!important;height:100%!important;max-width:100%!important;max-height:100%!important;
+  object-fit:contain!important;object-position:center bottom!important;
+  background:transparent!important;border:0!important;border-radius:0!important;
+  box-shadow:none!important;filter:none!important;
+}
+.game #board .cell.enemy .portrait{
+  filter:drop-shadow(0 2px 3px #1a0015) drop-shadow(0 0 5px #fd8ea49e)!important;
+}
+.game #board .cell.unit .portrait{filter:drop-shadow(0 2px 3px #071b2a) drop-shadow(0 0 4px #c1dbff99)!important}
+.game #board .cell .resource-bars{flex:none!important;width:80%!important;margin:1px auto 0!important}
+.game #board .cell .resource-track{height:5px!important;flex:none!important}
+.game #board .cell .hp-text{display:none!important}
+.game #board .cell .unit-name{font-size:clamp(9px,.9vw,11px)!important;line-height:1.05!important;color:#fff9eb!important}
+.game #bench button img{object-fit:contain!important;border:0!important;border-radius:3px!important;background:transparent!important}
+
+/* Tight vertical packing, with a genuinely reserved row for the full shop. */
+@media(min-width:1101px) and (min-height:670px){
+  .shell{padding:6px 10px!important}
+  header{margin:0 0 4px!important;padding:0 0 3px!important}
+  .account-bar{margin:3px 0 5px!important}
+  .game:not(.hidden){height:calc(100dvh - 135px)!important;grid-template-rows:minmax(0,1fr) clamp(207px,24dvh,253px)!important;gap:7px!important}
+  .game>.bottom{
+    display:flex!important;flex-direction:column!important;overflow:hidden!important;
+    padding:8px 12px!important;
+  }
+  .game>.bottom>.bar{flex:0 0 32px!important}
+  .game>.bottom .shop-odds{flex:0 0 17px!important}
+  .game>.arena{display:flex!important;flex-direction:column!important;padding:7px 10px!important;overflow:hidden!important}
+  .game>.arena>.hint{display:none!important}
+  .game>.arena .battle-top-bar{flex:0 0 31px!important;min-height:0!important}
+  .game>.arena .arena-title{flex:0 0 auto!important;font-size:clamp(17px,1.55vw,21px)!important;margin:0 0 2px!important;line-height:1.22!important}
+  .game>.arena .battle-legend{flex:none!important;margin:0 0 3px!important;font-size:11px!important}
+  .game>.arena .battle-viewport{flex:1 1 0!important;min-height:0!important;overflow:hidden!important;display:flex!important;flex-direction:column!important}
+  .game>.arena .battle-viewport .owner-track{display:none!important}
+  .game>.arena .battle-viewport .board-world{
+    flex:1 1 auto!important;min-height:0!important;max-height:100%!important;
+    width:100%!important;max-width:100%!important;height:auto!important;
+    margin:0 auto!important;display:grid!important;place-items:center!important;overflow:visible!important;
+  }
+  .game>.arena .battle-viewport .board{
+    --hex-w:clamp(49px,calc((100dvh - 414px)/5.5),86px);
+    --hex-h:calc(var(--hex-w) * 1.154700538);
+    width:calc(var(--hex-w) * 6.5)!important;height:auto!important;max-width:none!important;
+    display:grid!important;grid-template-columns:repeat(6,var(--hex-w))!important;
+    grid-template-rows:repeat(5,calc(var(--hex-h) * .75))!important;
+    gap:0!important;padding:0 0 calc(var(--hex-h) * .25)!important;
+    margin:0 auto!important;overflow:visible!important;
+  }
+  .game>.arena .battle-viewport .board .cell{
+    width:var(--hex-w)!important;height:var(--hex-h)!important;min-height:0!important;
+    aspect-ratio:auto!important;padding:5px 2px 3px!important;gap:0!important;
+  }
+  .game>.arena .battle-viewport .board .cell .portrait{
+    width:87%!important;height:75%!important;max-width:100%!important;max-height:77%!important;
+  }
+  .game>.arena .battle-viewport .board .cell .unit-name{max-height:12px!important;overflow:hidden!important}
+  .game>.arena .battle-viewport .board .cell .resource-bars{max-height:11px!important}
+  .game>.arena>.actions{flex:0 0 34px!important;margin:2px 0 0!important;gap:7px!important}
+  .game>.arena>.actions button{min-height:32px!important;font-size:12px!important;padding:4px 9px!important}
+  .game>.arena>.log{flex:0 0 28px!important;min-height:26px!important;max-height:28px!important;margin:2px 0 0!important;padding:4px 7px!important;font-size:12px!important;white-space:nowrap!important;overflow:hidden!important;text-overflow:ellipsis!important}
+}
+@media(min-width:1101px) and (max-height:770px){
+  .game>.arena .battle-viewport .board{--hex-w:54px!important}
+  .game>.arena .battle-legend{font-size:10px!important}
+  .game>.bottom{padding:6px 10px!important}
+  .game #shop{gap:7px!important}
+}
+@media(max-width:1100px){
+  .game>.bottom{overflow:visible!important}
+  .game #shop .stage-shop-card{height:165px!important}
+}
+@media(prefers-reduced-motion:reduce){.game #shop .stage-shop-card{transition:none!important}}
