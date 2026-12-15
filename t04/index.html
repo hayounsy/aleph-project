@@ -8,6 +8,7 @@
   <title>DAYMARK | ALEPH T04</title>
   <link rel="stylesheet" href="./style.css">
   <script src="./app.js" defer></script>
+  <script src="./replay.js" defer></script>
 </head>
 <body>
   <div class="layout">
@@ -67,6 +68,14 @@
         </div>
         <div class="incident"><div><span class="eyebrow">LAST INCIDENT</span><strong id="incidentTitle">장애 발생 이력 없음</strong></div><p id="incidentDetail">실제 API가 실패하거나 자체 테스트를 실행하면 원인과 다음 조치가 여기에 표시됩니다.</p><button id="recover" class="button secondary">↻ 실제 API로 복구 재시도</button></div>
         <div class="fixture-box"><strong>ALEPH 공식 fixture 판정</strong><p>공식 T04 ZIP의 원본 9개 fixture·public-contract·asset-manifest가 아직 저장소에 포함되지 않았습니다. 위 자체 시험은 T04-C12~C19 공식 fixture 통과 증거가 아닙니다.</p><a href="https://aleph-omega.vercel.app/assets/studio-task-assets/t04-real-information-board/t04-real-information-board-public-v1.zip" target="_blank" rel="noopener noreferrer">공식 ZIP 원본 보기 ↗</a></div>
+      </section>
+      <section class="card official" id="official">
+        <div class="section-heading"><div><span class="eyebrow">ALEPH PUBLIC CONTRACT V2 / FIXTURE 1.1</span><h2>공식 합성 fixture 검증</h2><p>원본 9종을 별도 합성 상태에서 재생합니다. 합성 날짜(2026-08-24/25)는 실제 일별 기록과 섞지 않습니다.</p></div><span class="count" id="officialPackage">ALEPH T04 · ORIGINAL</span></div>
+        <div class="official-controls"><button class="button primary" id="officialRun" type="button">공식 9종 · 전체 검증 실행</button><button class="button secondary" id="officialHash" type="button">원본 SHA-256 검사</button><button class="button secondary" id="officialReset" type="button">합성 상태 초기화</button></div>
+        <div class="replay-controls"><label for="replayCase">개별 시나리오</label><select id="replayCase"><option value="normal">같은 날짜 갱신 + 다음 날짜 (100→105→120)</option><option value="timeout">TIMEOUT (stale/timeout)</option><option value="auth-401">401 AUTH (stale/auth)</option><option value="rate-429">429 RATE LIMIT (stale/rate_limit)</option><option value="offline">OFFLINE (stale/offline)</option><option value="schema-break">SCHEMA BREAK (stale/schema_error)</option><option value="recovery">TIMEOUT → RECOVER D2 (fresh/none)</option></select><button id="replaySelected" class="button secondary" type="button">선택 시나리오 재생</button></div>
+        <div class="official-result"><div class="official-overview"><strong id="fixtureSummary">공식 검증 실행 전</strong><p id="fixtureHashInfo">공식 원본 fixture 9종과 manifest를 저장소에서 읽을 준비가 되었습니다.</p></div><div class="official-metrics"><span>합성 상태</span><strong id="fixtureStatus">—</strong><span>합성 일별 행</span><strong id="fixtureRows">0</strong><span>마지막 정상값</span><strong id="fixtureLastGood">—</strong><span>합성 전일 대비</span><strong id="fixtureDelta">—</strong></div></div>
+        <div class="tablewrap"><table><thead><tr><th>공식 fixture / 검사</th><th>예상 결과</th><th>실제 결과</th><th>판정</th></tr></thead><tbody id="fixtureBody"><tr><td colspan="4" class="empty">공식 검증을 실행하면 결과가 표시됩니다.</td></tr></tbody></table></div>
+        <p class="fineprint">출처: <a href="https://aleph-omega.vercel.app/assets/studio-task-assets/t04-real-information-board/public-contract.json" target="_blank" rel="noopener noreferrer">ALEPH T04 공개 판정 계약 ↗</a> · 정상 D1-A→D1-B→D2 / 실패 5종 / 오류 후 RECOVER-D2 검증</p>
       </section>
       <section class="card audit" id="audit">
         <div class="section-heading"><div><span class="eyebrow">TRACEABILITY</span><h2>원본 · 저장값 · 표시값 대조</h2><p>검증할 때 각각의 값과 시간, 출처를 같은 화면에서 확인할 수 있습니다.</p></div><button id="downloadEvidence" class="button secondary">검증 JSON 내보내기</button></div>
