@@ -1,0 +1,33 @@
+name: T04 - import original public ALEPH fixtures
+
+on:
+  push:
+    branches: [main]
+    paths:
+      - ".github/workflows/t04-fetch-fixtures.yml"
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency:
+  group: t04-import-fixtures
+  cancel-in-progress: false
+
+jobs:
+  import-fixtures:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v4
+      - name: Download byte-identical public ALEPH fixture assets
+        run: python3 t04/scripts/fetch_fixtures.py
+      - name: Commit original fixture files and hash record
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add t04/fixtures/aleph-t04 t04/evidence/fixture-source-report.json
+          if ! git diff --cached --quiet; then
+            git commit -m "fixtures(t04): preserve original public ALEPH test assets"
+            git push origin HEAD:main
+          fi
