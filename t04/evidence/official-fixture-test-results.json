@@ -1,0 +1,59 @@
+{
+  "passed": true,
+  "checkedAt": "2026-12-15T04:56:12.863Z",
+  "fixturePath": "t04/fixtures/aleph-t04/t04-real-information-board-public-v1",
+  "hashStatus": "ALEPH asset-manifest.json 기준 SHA-256 17/17개 일치. 원본 파일 내용을 변경하지 않았습니다.",
+  "scenarioSummary": "공식 검사 8/8개 시나리오 PASS",
+  "scenarios": [
+    {
+      "test": "동일 날짜 3회 갱신",
+      "expected": "fresh/none · 1행 · 105 · Δnull",
+      "actual": "fresh/none · 1행 · 105 · Δnull",
+      "result": "PASS"
+    },
+    {
+      "test": "정상 D1-A/B/D2",
+      "expected": "fresh/none · 2행 · 120 · Δ15",
+      "actual": "fresh/none · 2행 · 120 · Δ15",
+      "result": "PASS"
+    },
+    {
+      "test": "TIMEOUT",
+      "expected": "stale/timeout · 1행 · 105 · Δnull",
+      "actual": "stale/timeout · 1행 · 105 · Δnull",
+      "result": "PASS"
+    },
+    {
+      "test": "AUTH 401",
+      "expected": "stale/auth · 1행 · 105 · Δnull",
+      "actual": "stale/auth · 1행 · 105 · Δnull",
+      "result": "PASS"
+    },
+    {
+      "test": "RATE 429",
+      "expected": "stale/rate_limit · 1행 · 105 · Δnull",
+      "actual": "stale/rate_limit · 1행 · 105 · Δnull",
+      "result": "PASS"
+    },
+    {
+      "test": "OFFLINE",
+      "expected": "stale/offline · 1행 · 105 · Δnull",
+      "actual": "stale/offline · 1행 · 105 · Δnull",
+      "result": "PASS"
+    },
+    {
+      "test": "SCHEMA",
+      "expected": "stale/schema_error · 1행 · 105 · Δnull",
+      "actual": "stale/schema_error · 1행 · 105 · Δnull",
+      "result": "PASS"
+    },
+    {
+      "test": "TIMEOUT→RECOVER",
+      "expected": "fresh/none · 2행 · 120 · Δ15",
+      "actual": "fresh/none · 2행 · 120 · Δ15",
+      "result": "PASS"
+    }
+  ],
+  "resetClearedOnlyReplay": true,
+  "note": "Synthetic fixture tests do NOT substitute for two actual KST days or platform sealed receipts."
+}
