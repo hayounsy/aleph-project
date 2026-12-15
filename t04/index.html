@@ -1,0 +1,79 @@
+<!doctype html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta name="theme-color" content="#0b1324">
+  <meta name="description" content="ALEPH T04 · 외부 데이터 모니터링 대시보드. Open-Meteo 공개 실시간 기온을 조회하고 KST 날짜별로 보존합니다.">
+  <title>DAYMARK | ALEPH T04</title>
+  <link rel="stylesheet" href="./style.css">
+  <script src="./app.js" defer></script>
+</head>
+<body>
+  <div class="layout">
+    <aside class="sidebar">
+      <a href="#overview" class="logo"><span class="mark">D<span>·</span></span><span>DAYMARK<small>LIVE DATA OBSERVATORY</small></span></a>
+      <div class="navtitle">WORKSPACE</div>
+      <nav aria-label="화면 메뉴">
+        <a href="#overview" class="on">▧ &nbsp; 실시간 관측</a>
+        <a href="#history">▤ &nbsp; KST 일별 기록</a>
+        <a href="#resilience">◇ &nbsp; 장애 대응 검사</a>
+        <a href="#audit">▣ &nbsp; 데이터 증거</a>
+      </nav>
+      <div class="side-bottom"><span class="pulse"></span> BROWSER-LOCAL STORAGE
+      <p>API 키 없음 · 로그인 없음<br>실제 기록과 합성 테스트 분리</p></div>
+    </aside>
+    <main class="main" id="overview">
+      <div class="topline"><div><span class="eyebrow">ALEPH STUDIO / T04</span><h1>실시간 데이터 모니터링 <em>대시보드</em></h1><p class="lead">하나의 공개 데이터 값을 정확하게 기록하고, 연결에 실패해도 마지막 정상 데이터를 보존합니다.</p></div><div class="topright"><span>TIME ZONE</span><strong>Asia/Seoul <small>UTC+09:00</small></strong><span id="clock" class="clock">—</span></div></div>
+      <div id="alert" class="alert" role="status" aria-live="polite" hidden></div>
+      <div class="overview-grid">
+        <section class="card hero" aria-labelledby="tempTitle">
+          <div class="hero-head"><div><span class="eyebrow">TRACKED METRIC / 01</span><h2 id="tempTitle">대구 2m 기온 <span>Daegu, KR</span></h2></div><span class="status waiting" id="statusPill">NOT LOADED</span></div>
+          <div class="temperature"><strong id="tempValue">—</strong><span>°C</span></div>
+          <div class="origin">Open-Meteo · Forecast API 기반 현재 기온</div>
+          <p class="state-detail" id="stateDetail">첫 실제 데이터 조회 전입니다.</p>
+          <div class="metric-footer"><div><span>최종 데이터 기준 시각</span><strong id="observedAt">—</strong></div><div><span>최종 정상 조회 시각</span><strong id="fetchedAt">—</strong></div></div>
+          <div class="hero-buttons"><button id="refresh" class="button primary">↻ &nbsp; 실제 데이터 조회 · 기록</button><button id="downloadHistory" class="button secondary">기록 CSV</button></div>
+          <p class="fineprint">공개 데이터 출처: <a id="apiSource" href="https://open-meteo.com/en/docs" target="_blank" rel="noopener noreferrer">Open-Meteo API ↗</a> · 기온은 관측소 실측이 아닌 모델 기반 현재값일 수 있습니다.</p>
+        </section>
+        <section class="card summary">
+          <div class="small-head"><span class="eyebrow">RELIABILITY</span><h2>데이터 상태</h2></div>
+          <div class="kv"><span>현재 모드</span><strong id="modeValue">대기</strong></div>
+          <div class="kv"><span>신선도</span><strong id="freshValue">미확인</strong></div>
+          <div class="kv"><span>오류 코드</span><strong id="errorValue">none</strong></div>
+          <div class="kv"><span>마지막 정상값</span><strong id="lastGoodValue">—</strong></div>
+          <div class="kv"><span>KST 실제 기록</span><strong id="dayCount">0일</strong></div>
+          <div class="divider"></div>
+          <h3>전일 대비 변화</h3>
+          <div class="delta" id="delta">— <span>2개 날짜 기록 필요</span></div>
+          <p id="deltaNote" class="muted">실제 다른 KST 날짜의 공개 데이터를 조회해야 비교가 생성됩니다.</p>
+          <div class="source-note">출처 시각과 조회 시각은 별도로 보관합니다.</div>
+        </section>
+      </div>
+      <section class="card history" id="history">
+        <div class="section-heading"><div><span class="eyebrow">OBSERVATION LOG</span><h2>실제 KST 일별 기록</h2><p>동일 KST 날짜의 최초 성공 기록만 고정 저장합니다. 같은 날짜의 반복 조회는 최신 표시값만 갱신합니다.</p></div><span class="count" id="dayCounter">0 / 2 실제 날짜</span></div>
+        <div class="chart" id="chart" role="img" aria-label="저장된 실제 일별 기온 변화 그래프"><div class="placeholder">첫 번째 실제 관측이 기록되면 여기에 그래프가 표시됩니다.</div></div>
+        <div class="tablewrap"><table><thead><tr><th>실제 KST 날짜</th><th>기온</th><th>데이터 시각</th><th>조회 시각</th><th>출처</th></tr></thead><tbody id="historyBody"><tr><td colspan="5" class="empty">저장된 실제 날짜 기록이 없습니다.</td></tr></tbody></table></div>
+        <p class="fineprint">일별 저장소: 브라우저 localStorage. 기기·브라우저·시크릿 세션 간 자동 동기화되지 않으며, 데이터 삭제 시 복구할 수 없습니다. 기록 내보내기를 권장합니다.</p>
+      </section>
+      <section class="card resilience" id="resilience">
+        <div class="section-heading"><div><span class="eyebrow">FAILURE RESILIENCE</span><h2>장애 처리 · 상태별 폴백</h2><p>아래 5개 버튼은 <strong>자체 합성 시뮬레이션</strong>입니다. ALEPH가 제공한 공식 fixture 재생과 구분됩니다.</p></div><span class="count muted-count">LOCAL DEMO</span></div>
+        <div class="scenario-grid">
+          <button class="scenario" data-failure="timeout"><strong>01 &nbsp; 응답 지연</strong><small>timeout · 타임아웃</small></button>
+          <button class="scenario" data-failure="auth"><strong>02 &nbsp; 접근 거부</strong><small>HTTP 401 / 403</small></button>
+          <button class="scenario" data-failure="rate"><strong>03 &nbsp; 호출 제한</strong><small>HTTP 429</small></button>
+          <button class="scenario" data-failure="offline"><strong>04 &nbsp; 오프라인</strong><small>네트워크 연결 끊김</small></button>
+          <button class="scenario" data-failure="schema"><strong>05 &nbsp; 스키마 변경</strong><small>응답 필드 불일치</small></button>
+        </div>
+        <div class="incident"><div><span class="eyebrow">LAST INCIDENT</span><strong id="incidentTitle">장애 발생 이력 없음</strong></div><p id="incidentDetail">실제 API가 실패하거나 자체 테스트를 실행하면 원인과 다음 조치가 여기에 표시됩니다.</p><button id="recover" class="button secondary">↻ 실제 API로 복구 재시도</button></div>
+        <div class="fixture-box"><strong>ALEPH 공식 fixture 판정</strong><p>공식 T04 ZIP의 원본 9개 fixture·public-contract·asset-manifest가 아직 저장소에 포함되지 않았습니다. 위 자체 시험은 T04-C12~C19 공식 fixture 통과 증거가 아닙니다.</p><a href="https://aleph-omega.vercel.app/assets/studio-task-assets/t04-real-information-board/t04-real-information-board-public-v1.zip" target="_blank" rel="noopener noreferrer">공식 ZIP 원본 보기 ↗</a></div>
+      </section>
+      <section class="card audit" id="audit">
+        <div class="section-heading"><div><span class="eyebrow">TRACEABILITY</span><h2>원본 · 저장값 · 표시값 대조</h2><p>검증할 때 각각의 값과 시간, 출처를 같은 화면에서 확인할 수 있습니다.</p></div><button id="downloadEvidence" class="button secondary">검증 JSON 내보내기</button></div>
+        <div class="audit-grid"><div><h3>원본 공개 API 응답 <span>RAW</span></h3><pre id="rawPayload">아직 정상 응답이 없습니다.</pre></div><div><h3>정규화한 저장 데이터 <span>STORED</span></h3><pre id="normalized">아직 정상 저장이 없습니다.</pre></div><div><h3>화면 표시 데이터 <span>DISPLAY</span></h3><pre id="displayPayload">아직 표시값이 없습니다.</pre></div></div>
+      </section>
+      <footer>DAYMARK / ALEPH T04 · 공개 합성 실습과 실제 관측은 분리하여 보관 · 개인정보와 API 키를 사용하지 않습니다.</footer>
+    </main>
+  </div>
+</body>
+</html>
