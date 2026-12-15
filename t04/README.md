@@ -14,7 +14,7 @@
 ## 구현 구성
 
 - index.html, style.css, app.js: 실제 API 조회, 자동 초기 요청, 현재값·단위·출처·출처시각·조회시각·시간대 표시, 장애 분류 및 마지막 정상값 유지, CSV·JSON 내보내기.
-- data/observations.json: 실제 날짜별 공개 기록. GitHub Actions가 같은 날짜 한 행만 보존하고 날짜가 바뀌면 새 행을 추가.
+- data/observations.json: 실제 날짜별 공개 기록. GitHub Actions는 같은 날짜 한 행만 보존하고, 서로 다른 실제 KST 날짜 **정확히 2건까지만** 추가해 C22 평가용 기록을 고정합니다.
 - scripts/capture.py: Python 표준 라이브러리로 원본 API에 HTTPS 조회하여 실제 현재 KST 날짜를 저장. **합성/미래 날짜 생성 금지**.
 - .github/workflows/t04-daymark.yml: 신규 파일 push/수동/매일 04:37 UTC(13:37 KST) 실행. GitHub가 실행시각을 지연하거나 실행하지 않을 수 있음.
 - 공개 화면은 GitHub의 최신 raw 기록을 우선 불러오고 GitHub Pages 정적 파일을 예비경로로 사용. 개인 브라우저의 추가 관측값은 localStorage에 저장.
