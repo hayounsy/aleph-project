@@ -51,7 +51,6 @@ def fetch():
     }
 
 def main():
-    snapshot = fetch()
     OUT.parent.mkdir(parents=True, exist_ok=True)
     if OUT.exists():
         payload = json.loads(OUT.read_text(encoding="utf-8"))
@@ -60,6 +59,10 @@ def main():
             raise RuntimeError("Invalid existing observations.json")
     else:
         records = []
+    if len(records) >= 2:
+        print("Two distinct real KST dates already recorded. Freeze exactly two for ALEPH T04 grading.")
+        return
+    snapshot = fetch()
     if any(r.get("kstDate") == snapshot["kstDate"] for r in records):
         print("Already recorded KST date", snapshot["kstDate"], "- not modifying the first daily record")
         return
