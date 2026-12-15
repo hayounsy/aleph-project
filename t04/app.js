@@ -177,9 +177,22 @@
   document.querySelectorAll("[data-failure]").forEach(b=>b.addEventListener("click",()=>simulate(b.dataset.failure)));
   async function loadPublicRecords(){
     try{
-      const response=await fetch("./data/observations.json?v="+Date.now(),{cache:"no-store",credentials:"omit"});
-      if(!response.ok)return;
-      const data=await response.json();
+      // GitHub Actions commits made with GITHUB_TOKEN may not trigger Pages builds.
+      // Read the public raw repository first so new dates show without a deploy.
+      const candidates=[
+        "https://raw.githubusercontent.com/hayounsy/aleph-project/main/t04/data/observations.json?v="+Date.now(),
+        "./data/observations.json?v="+Date.now()
+      ];
+      let data=null;
+      for(const candidate of candidates){
+        try{
+          const response=await fetch(candidate,{cache:"no-store",credentials:"omit"});
+          if(!response.ok)continue;
+          const parsed=await response.json();
+          if(parsed?.kind==="real-public-observations"&&Array.isArray(parsed.records)){data=parsed;break;}
+        }catch(_){}
+      }
+      if(!data)return;
       if(data.kind!=="real-public-observations"||data.sourceUrl!==API||data.timezone!==TZ||!Array.isArray(data.records))return;
       const valid=data.records.filter(r=>r&&/^\d{4}-\d{2}-\d{2}$/.test(r.kstDate||"")&&Number.isFinite(r.value)&&r.unit==="°C"&&r.sourceUrl===API&&!Number.isNaN(Date.parse(r.observedAt))&&!Number.isNaN(Date.parse(r.fetchedAt))&&r.raw&&typeof r.raw==="object");
       if(valid.length===0)return;
