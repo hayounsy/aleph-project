@@ -37,7 +37,7 @@
   function load(){
     try{
       const saved=localStorage.getItem(STORAGE_KEY);
-      if(saved){const data=JSON.parse(saved);if(!checkStoredData(data))throw Error("저장 데이터 형식 오류");state.lastGood=data.lastGood;state.records=data.records.slice().sort((a,b)=>a.kstDate.localeCompare(b.kstDate));if(state.lastGood)state.status="cached";}
+      if(saved){const data=JSON.parse(saved);if(!checkStoredData(data))throw Error("저장 데이터 형식 오류");state.lastGood=data.lastGood;state.records=data.records.slice().sort((a,b)=>a.kstDate.localeCompare(b.kstDate)).slice(0,2);if(state.lastGood)state.status="cached";}
     }catch(e){state.storageError="브라우저 저장값을 읽을 수 없습니다. 기존 데이터를 덮어쓰지 않고 내보내기·복구 상태를 확인하세요.";state.status="storage-error";}
     try{const t=JSON.parse(sessionStorage.getItem(TEST_KEY)||"null");if(t&&errorDetails[t.type])state.error={...errorDetails[t.type],mode:"simulation"};}catch(_){}
   }
@@ -76,7 +76,7 @@
       if(state.storageError)throw {type:"storage",message:state.storageError};
       state.lastGood=good;
       const today=dateKey(new Date());
-      if(!state.records.some(r=>r.kstDate===today)){
+      if(state.records.length<2 && !state.records.some(r=>r.kstDate===today)){
         state.records.push({...good,kstDate:today});
         state.records.sort((a,b)=>a.kstDate.localeCompare(b.kstDate));
       }
@@ -198,7 +198,7 @@
       if(valid.length===0)return;
       const byDate=new Map(state.records.map(r=>[r.kstDate,r]));
       for(const r of valid)byDate.set(r.kstDate,r);
-      state.records=Array.from(byDate.values()).sort((a,b)=>a.kstDate.localeCompare(b.kstDate));
+      state.records=Array.from(byDate.values()).sort((a,b)=>a.kstDate.localeCompare(b.kstDate)).slice(0,2);
       const latest=valid.slice().sort((a,b)=>Date.parse(b.fetchedAt)-Date.parse(a.fetchedAt))[0];
       if(!state.lastGood||Date.parse(latest.fetchedAt)>Date.parse(state.lastGood.fetchedAt))state.lastGood=latest;
       if(state.status==="waiting")state.status="cached";
@@ -206,5 +206,5 @@
       render();
     }catch(_){/* Public snapshot is an optional fallback; the live API still works. */}
   }
-  load();render();loadPublicRecords();refreshLive();
+  load();render();loadPublicRecords().finally(refreshLive);
 })();
