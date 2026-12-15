@@ -175,5 +175,23 @@
   $("downloadHistory").addEventListener("click",()=>download("T04-daymark-real-KST-records.csv",csvText(),"text/csv;charset=utf-8"));
   $("downloadEvidence").addEventListener("click",()=>download("T04-daymark-validation.json",jsonText({project:"DAYMARK ALEPH T04",generatedAt:new Date().toISOString(),timezone:TZ,sourceUrl:API,sourceType:"Open-Meteo model-based current temperature",realData:{lastGood:state.lastGood,records:state.records},status:{mode:state.error?state.error.mode:"real",freshness:state.error?"stale":state.status==="fresh"?"fresh":"cached",error_code:state.error?.code||"none"},note:"Local simulation is NOT ALEPH official fixture. Each actual KST day only has one preserved record."},1000000)));
   document.querySelectorAll("[data-failure]").forEach(b=>b.addEventListener("click",()=>simulate(b.dataset.failure)));
-  load();render();refreshLive();
+  async function loadPublicRecords(){
+    try{
+      const response=await fetch("./data/observations.json?v="+Date.now(),{cache:"no-store",credentials:"omit"});
+      if(!response.ok)return;
+      const data=await response.json();
+      if(data.kind!=="real-public-observations"||data.sourceUrl!==API||data.timezone!==TZ||!Array.isArray(data.records))return;
+      const valid=data.records.filter(r=>r&&/^\d{4}-\d{2}-\d{2}$/.test(r.kstDate||"")&&Number.isFinite(r.value)&&r.unit==="°C"&&r.sourceUrl===API&&!Number.isNaN(Date.parse(r.observedAt))&&!Number.isNaN(Date.parse(r.fetchedAt))&&r.raw&&typeof r.raw==="object");
+      if(valid.length===0)return;
+      const byDate=new Map(state.records.map(r=>[r.kstDate,r]));
+      for(const r of valid)byDate.set(r.kstDate,r);
+      state.records=Array.from(byDate.values()).sort((a,b)=>a.kstDate.localeCompare(b.kstDate));
+      const latest=valid.slice().sort((a,b)=>Date.parse(b.fetchedAt)-Date.parse(a.fetchedAt))[0];
+      if(!state.lastGood||Date.parse(latest.fetchedAt)>Date.parse(state.lastGood.fetchedAt))state.lastGood=latest;
+      if(state.status==="waiting")state.status="cached";
+      persist();
+      render();
+    }catch(_){/* Public snapshot is an optional fallback; the live API still works. */}
+  }
+  load();render();loadPublicRecords();refreshLive();
 })();
