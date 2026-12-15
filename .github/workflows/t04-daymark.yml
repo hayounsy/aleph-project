@@ -1,0 +1,41 @@
+name: T04 Daymark - public daily observation
+
+on:
+  push:
+    branches: [main]
+    paths:
+      - ".github/workflows/t04-daymark.yml"
+  workflow_dispatch:
+  schedule:
+    # 13:37 KST, daily. GitHub scheduled runs can be delayed.
+    - cron: "37 4 * * *"
+
+permissions:
+  contents: write
+
+concurrency:
+  group: t04-daymark-daily
+  cancel-in-progress: false
+
+jobs:
+  capture:
+    name: Collect one real public sample per KST day
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - name: Checkout source
+        uses: actions/checkout@v4
+      - name: Retrieve real public data and update daily JSON
+        run: python3 t04/scripts/capture.py
+      - name: Commit public KST daily record if a new date was collected
+        shell: bash
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add t04/data/observations.json
+          if git diff --cached --quiet; then
+            echo "No new KST day; no commit."
+          else
+            git commit -m "data(t04): record real Open-Meteo KST observation"
+            git push origin HEAD:main
+          fi
