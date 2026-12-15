@@ -127,6 +127,7 @@
       const [fixtures,hashOk]=await Promise.all([loadFixtures(),checksumAssets()]);
       if(!hashOk)throw Error("원본 SHA-256 검사 실패");
       const suites=[
+        {label:"동일 날짜 3회 갱신",keys:["normal-d1-a","normal-d1-b","normal-d1-b"]},
         {label:"정상 D1-A/B/D2",keys:["normal-d1-a","normal-d1-b","normal-d2"]},
         {label:"TIMEOUT",keys:["normal-d1-a","normal-d1-b","timeout"]},
         {label:"AUTH 401",keys:["normal-d1-a","normal-d1-b","auth-401"]},
@@ -139,6 +140,7 @@
       for(const suite of suites){
         const result=replaySequence(fixtures,suite.keys,suite.label),final=result.history[result.history.length-1];
         let extra=true;
+        if(suite.label==="동일 날짜 3회 갱신")extra=result.history.every(h=>h.snap.row_count===1&&h.snap.record_id===result.history[0].snap.record_id)&&final.snap.stored_value===105;
         if(suite.label==="정상 D1-A/B/D2")extra=result.history[0].snap.record_id===result.history[1].snap.record_id&&result.history[2].snap.row_count===2&&result.history[2].snap.delta===15;
         if(suite.label==="TIMEOUT→RECOVER")extra=result.history[2].snap.freshness==="stale"&&result.history[2].snap.error_code==="timeout"&&result.history[2].snap.row_count===1&&result.history[2].snap.stored_value===105&&final.snap.freshness==="fresh"&&final.snap.error_code==="none"&&final.snap.row_count===2&&final.snap.stored_value===120&&final.snap.delta===15;
         const ok=result.checks.every(Boolean)&&extra;total++;if(ok)passed++;
