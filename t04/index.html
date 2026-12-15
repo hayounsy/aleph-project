@@ -51,10 +51,10 @@
         </section>
       </div>
       <section class="card history" id="history">
-        <div class="section-heading"><div><span class="eyebrow">OBSERVATION LOG</span><h2>실제 KST 일별 기록</h2><p>동일 KST 날짜의 최초 성공 기록만 고정 저장합니다. 같은 날짜의 반복 조회는 최신 표시값만 갱신합니다.</p></div><span class="count" id="dayCounter">0 / 2 실제 날짜</span></div>
+        <div class="section-heading"><div><span class="eyebrow">OBSERVATION LOG</span><h2>실제 KST 일별 기록</h2><p>동일 KST 날짜의 첫 성공 기록을 고정합니다. GitHub Actions가 수집한 공개 기록은 누구나 확인할 수 있으며, 브라우저의 추가 조회 기록은 별도로 유지합니다.</p></div><span class="count" id="dayCounter">0 / 2 실제 날짜</span></div>
         <div class="chart" id="chart" role="img" aria-label="저장된 실제 일별 기온 변화 그래프"><div class="placeholder">첫 번째 실제 관측이 기록되면 여기에 그래프가 표시됩니다.</div></div>
         <div class="tablewrap"><table><thead><tr><th>실제 KST 날짜</th><th>기온</th><th>데이터 시각</th><th>조회 시각</th><th>출처</th></tr></thead><tbody id="historyBody"><tr><td colspan="5" class="empty">저장된 실제 날짜 기록이 없습니다.</td></tr></tbody></table></div>
-        <p class="fineprint">일별 저장소: 브라우저 localStorage. 기기·브라우저·시크릿 세션 간 자동 동기화되지 않으며, 데이터 삭제 시 복구할 수 없습니다. 기록 내보내기를 권장합니다.</p>
+        <p class="fineprint">공개 일별 기록은 GitHub의 data/observations.json에서 불러옵니다. 브라우저에서 추가 수집한 기록은 localStorage에 보관되며, 기기를 바꾸면 이전되지 않습니다. 중요한 기록은 CSV로 내보내세요.</p>
       </section>
       <section class="card resilience" id="resilience">
         <div class="section-heading"><div><span class="eyebrow">FAILURE RESILIENCE</span><h2>장애 처리 · 상태별 폴백</h2><p>아래 5개 버튼은 <strong>자체 합성 시뮬레이션</strong>입니다. ALEPH가 제공한 공식 fixture 재생과 구분됩니다.</p></div><span class="count muted-count">LOCAL DEMO</span></div>
