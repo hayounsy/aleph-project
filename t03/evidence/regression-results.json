@@ -1,0 +1,13 @@
+{
+  "testInput": "문구=위치 테스트, X=20%와 80%",
+  "before": {
+    "xAt20": 540,
+    "xAt80": 540,
+    "pass": false
+  },
+  "after": {
+    "differingPixels": 15826,
+    "pass": true
+  },
+  "editorStatePreserved": true
+}

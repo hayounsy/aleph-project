@@ -1,0 +1,79 @@
+{
+  "format": "ALEPH_T03_TEMPLATES",
+  "version": 1,
+  "exportedAt": "2026-12-15T03:33:27.862Z",
+  "templates": [
+    {
+      "id": "t-1797305607559-6p20v9pkbzm",
+      "name": "자동 테스트 생성 템플릿",
+      "updatedAt": 1797305607642,
+      "state": {
+        "ratio": "9:16",
+        "caption": "수정된 테스트 문구",
+        "fontSize": 76,
+        "textX": 50,
+        "textY": 64,
+        "textColor": "#ffffff",
+        "textAlign": "center",
+        "textShadow": true,
+        "scene": "night",
+        "imageFit": "cover",
+        "imageData": null
+      }
+    },
+    {
+      "id": "original-starter-3",
+      "name": "03 · 나의 우주",
+      "updatedAt": 1797305603583,
+      "state": {
+        "ratio": "9:16",
+        "caption": "작은 별이 모여\n하나의 밤이 된다",
+        "fontSize": 72,
+        "textX": 50,
+        "textY": 69,
+        "textColor": "#ffffff",
+        "textAlign": "center",
+        "textShadow": true,
+        "scene": "night",
+        "imageFit": "cover",
+        "imageData": null
+      }
+    },
+    {
+      "id": "original-starter-2",
+      "name": "02 · 물결 사이",
+      "updatedAt": 1797305602583,
+      "state": {
+        "ratio": "4:5",
+        "caption": "파도 사이에서\n나의 속도를 찾다",
+        "fontSize": 76,
+        "textX": 50,
+        "textY": 63,
+        "textColor": "#ffffff",
+        "textAlign": "center",
+        "textShadow": true,
+        "scene": "ocean",
+        "imageFit": "cover",
+        "imageData": null
+      }
+    },
+    {
+      "id": "original-starter-1",
+      "name": "01 · 오늘의 여운",
+      "updatedAt": 1797305601583,
+      "state": {
+        "ratio": "1:1",
+        "caption": "오늘의 한 장면\n조금 느려도 괜찮아",
+        "fontSize": 78,
+        "textX": 50,
+        "textY": 68,
+        "textColor": "#ffffff",
+        "textAlign": "center",
+        "textShadow": true,
+        "scene": "dawn",
+        "imageFit": "cover",
+        "imageData": null
+      }
+    }
+  ]
+}

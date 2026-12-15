@@ -1,0 +1,113 @@
+{
+  "cases": [
+    {
+      "caseId": "01",
+      "name": "긴 한글 200자",
+      "result": "PASS",
+      "detail": "1080×1080, 11줄, 이미지 출력 1172826B; 수정 전(줄바꿈 없음) FAIL → 수정 후 PASS"
+    },
+    {
+      "caseId": "02",
+      "name": "한글·영문 혼합",
+      "result": "PASS",
+      "detail": "1080×1080, 3줄, 이미지 출력 858652B"
+    },
+    {
+      "caseId": "03",
+      "name": "명시적 줄바꿈 6줄",
+      "result": "PASS",
+      "detail": "1080×1080, 6줄, 이미지 출력 879327B"
+    },
+    {
+      "caseId": "04",
+      "name": "이모지·복합 문자",
+      "result": "PASS",
+      "detail": "1080×1080, 2줄, 이미지 출력 841810B"
+    },
+    {
+      "caseId": "05",
+      "name": "빈 문구",
+      "result": "PASS",
+      "detail": "1080×1080, 0줄, 이미지 출력 777186B"
+    },
+    {
+      "caseId": "06",
+      "name": "가로형 원본 이미지",
+      "result": "PASS",
+      "detail": "1080×1080, 2줄, 이미지 출력 220936B"
+    },
+    {
+      "caseId": "07",
+      "name": "세로형 원본 이미지",
+      "result": "PASS",
+      "detail": "1080×1080, 2줄, 이미지 출력 228535B"
+    },
+    {
+      "caseId": "08",
+      "name": "투명 PNG 이미지",
+      "result": "PASS",
+      "detail": "1080×1080, 2줄, 이미지 출력 698965B"
+    },
+    {
+      "caseId": "09",
+      "name": "공백 없는 긴 영문",
+      "result": "PASS",
+      "detail": "1080×1080, 14줄, 이미지 출력 1225700B"
+    },
+    {
+      "caseId": "10",
+      "name": "가장자리 배치·큰 글자",
+      "result": "PASS",
+      "detail": "1080×1080, 2줄, 이미지 출력 891030B"
+    },
+    {
+      "caseId": "11",
+      "name": "HTML/JS 모양 문구",
+      "result": "PASS",
+      "detail": "1080×1080, 2줄, 이미지 출력 829973B"
+    },
+    {
+      "caseId": "12",
+      "name": "미지원 SVG 거부·상태 보존",
+      "result": "PASS",
+      "detail": "SVG 거부, 원래 작업 상태 동일"
+    }
+  ],
+  "comparison": [
+    {
+      "ratio": "1:1",
+      "file": "01-today-1x1.png",
+      "dimensions": [
+        1080,
+        1080
+      ],
+      "pixelIdentical": true,
+      "exif": 0
+    },
+    {
+      "ratio": "4:5",
+      "file": "02-ocean-4x5.png",
+      "dimensions": [
+        1080,
+        1350
+      ],
+      "pixelIdentical": true,
+      "exif": 0
+    },
+    {
+      "ratio": "9:16",
+      "file": "03-night-9x16.png",
+      "dimensions": [
+        1080,
+        1920
+      ],
+      "pixelIdentical": true,
+      "exif": 0
+    }
+  ],
+  "uncaughtJavaScriptErrors": [],
+  "pngAndJpegUpload": true,
+  "unsupportedSvgRejectedAndPreserved": true,
+  "templateCrudAndReload": true,
+  "validAndInvalidJsonBehavior": true
+}
