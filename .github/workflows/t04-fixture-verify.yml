@@ -1,0 +1,30 @@
+name: T04 - verify original ALEPH fixture contract
+
+on:
+  push:
+    branches: [main]
+    paths:
+      - ".github/workflows/t04-fixture-verify.yml"
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  check:
+    name: SHA-256 and deterministic fixture state transitions
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v4
+      - name: Run 8 official ALEPH fixture scenarios against dashboard adapter
+        run: node t04/tests/replay.test.cjs
+      - name: Record passing test report
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add t04/evidence/official-fixture-test-results.json
+          if ! git diff --cached --quiet; then
+            git commit -m "test(t04): record official fixture replay verification"
+            git push origin HEAD:main
+          fi
