@@ -33,6 +33,34 @@
           "temperature_2m": 8.4
         }
       }
+    },
+    {
+      "kstDate": "2026-12-17",
+      "value": 6.0,
+      "unit": "°C",
+      "observedAt": "2026-12-17T00:30:00+09:00",
+      "fetchedAt": "2026-12-16T15:37:02+00:00",
+      "sourceUrl": "https://api.open-meteo.com/v1/forecast?latitude=35.8714&longitude=128.6014&current=temperature_2m&timezone=Asia%2FSeoul&forecast_days=1",
+      "timezone": "Asia/Seoul",
+      "raw": {
+        "latitude": 35.85,
+        "longitude": 128.625,
+        "generationtime_ms": 0.02562999725341797,
+        "utc_offset_seconds": 32400,
+        "timezone": "Asia/Seoul",
+        "timezone_abbreviation": "GMT+9",
+        "elevation": 45.0,
+        "current_units": {
+          "time": "iso8601",
+          "interval": "seconds",
+          "temperature_2m": "°C"
+        },
+        "current": {
+          "time": "2026-12-17T00:30",
+          "interval": 900,
+          "temperature_2m": 6.0
+        }
+      }
     }
   ]
 }
