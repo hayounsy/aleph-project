@@ -1,0 +1,90 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="description" content="ALEPH T05 · DAYMARK 실제 KST 관측 기록의 원천·단위·시각·값 일치 검증 및 전일/간격 비교 보고서">
+<title>데이터 검증·비교 보고서 | ALEPH T05</title>
+<link rel="stylesheet" href="../t04/style.css">
+<style>
+.wrap{max-width:1100px;margin:0 auto;padding:40px 22px}
+.verdict{display:flex;gap:18px;align-items:center;flex-wrap:wrap;padding:26px 30px;margin-bottom:18px}
+.badge{font-size:22px;font-weight:800;padding:10px 20px;border-radius:100px;letter-spacing:1px}
+.badge.PASS{background:#143c37;color:#5bdfb6}.badge.FAIL{background:#472c31;color:#ff8d98}.badge.INSUFFICIENT{background:#4a3728;color:#ffcf88}.badge.LOADING{background:#263c5f;color:#9ac3ff}
+.grid3{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px;margin-bottom:18px}
+.grid3 .card{padding:22px}.grid3 span{display:block;font-size:11px;color:var(--muted);margin-bottom:8px}.grid3 strong{font-size:26px;font-variant-numeric:tabular-nums}
+.issues{padding:20px 26px;margin-bottom:18px}.issues ul{margin:8px 0 0;padding-left:20px;line-height:1.9}.issues code{color:var(--red)}
+.rows{padding:24px;margin-bottom:18px}td.bad{color:var(--red);font-weight:800}td.good{color:var(--teal);font-weight:800}
+.note{font-size:11px;color:var(--muted);line-height:1.8}
+@media(max-width:700px){.grid3{grid-template-columns:1fr}}
+</style>
+<script src="./audit-core.js"></script>
+</head>
+<body>
+<div class="wrap">
+  <span class="eyebrow">ALEPH STUDIO / T05 · DAYMARK 개선</span>
+  <h1>공개 데이터 검증·비교 <em style="font-style:normal;color:#8cb8fa">보고서</em></h1>
+  <p class="lead">T04 DAYMARK가 보존한 실제 KST 관측 2건의 원천 URL·단위·시각·원본 값 일치를 검사하고, 기온 변화가 <b>전일 대비</b>인지 <b>날짜 간격 비교</b>인지 구분해 표시합니다.</p>
+  <section class="card verdict" aria-live="polite">
+    <span id="badge" class="badge LOADING">LOADING</span>
+    <div><strong id="label" style="font-size:18px">데이터 읽는 중…</strong><p id="sub" class="note" style="margin:6px 0 0"></p></div>
+  </section>
+  <div class="grid3">
+    <div class="card"><span>온도 차 (최신 − 이전)</span><strong id="delta">—</strong></div>
+    <div class="card"><span>날짜 간격</span><strong id="gap">—</strong></div>
+    <div class="card"><span>비교 기준</span><strong id="cmp">—</strong></div>
+  </div>
+  <section class="card issues" id="issuesBox" hidden><h2 style="font-size:16px;margin:0">검증 오류</h2><ul id="issues"></ul></section>
+  <section class="card rows">
+    <div class="section-heading"><div><span class="eyebrow">RECORDS</span><h2>기록별 검사 결과</h2></div><span class="count" id="count">0건</span></div>
+    <div class="tablewrap"><table>
+      <thead><tr><th>KST 날짜</th><th>값</th><th>단위</th><th>관측 시각</th><th>원천</th><th>검사</th></tr></thead>
+      <tbody id="tbody"><tr><td colspan="6" class="empty">불러오는 중</td></tr></tbody>
+    </table></div>
+  </section>
+  <p class="note" id="src"></p>
+  <p class="note">검증 엔진: <code>t05/audit-core.js</code> · 입력 데이터는 수정하지 않으며, 검증 실패 시 온도 차·간격을 표시하지 않습니다. 기온은 관측소 실측이 아닌 Open-Meteo 모델 기반 현재값일 수 있습니다.</p>
+</div>
+<script>
+(function(){
+  const RAW='https://raw.githubusercontent.com/hayounsy/aleph-project/main/t04/data/observations.json';
+  const $=id=>document.getElementById(id);
+  const set=(id,t)=>{$(id).textContent=t};
+  const sign=n=>(n>0?'+':'')+n.toFixed(1);
+  const CODES={DUPLICATE_DATE:'같은 날짜 기록이 중복됨',RAW_VALUE_MISMATCH:'저장값이 원본 raw 기온과 다름',SOURCE_URL_MISMATCH:'원천 URL이 고정 공개 API와 다름',UNIT_MISMATCH:'단위가 °C가 아님',INVALID_TIMESTAMP:'시각 형식이 유효하지 않음',TOO_MANY_RECORDS:'기록이 2건을 초과함',INVALID_DATE:'KST 날짜가 유효하지 않음',DATE_MISMATCH:'관측 시각의 KST 날짜와 기록 날짜가 다름',RAW_TIME_MISMATCH:'원본 raw 시각과 관측 시각이 다름',TIMEZONE_MISMATCH:'시간대가 Asia/Seoul이 아님',INVALID_VALUE:'값이 숫자가 아님',INVALID_RECORD:'기록 형식이 올바르지 않음',INVALID_PAYLOAD:'데이터 형식이 올바르지 않음',LOAD_ERROR:'데이터를 불러오지 못함'};
+  function render(res,srcLabel){
+    const b=$('badge');b.className='badge '+res.status;b.textContent=res.status;
+    const ok=res.status==='PASS';
+    set('label',ok?'모든 검사 통과 · '+res.comparisonLabel:res.status==='INSUFFICIENT'?'기록 부족 · 비교 불가':'검증 실패 · 비교값 표시 안 함');
+    set('sub',res.dates.length?'기록 날짜: '+res.dates.join(' → '):'');
+    set('delta',ok?sign(res.delta)+' °C':'—');
+    set('gap',ok?res.gapDays+'일':'—');
+    set('cmp',res.comparisonLabel);
+    set('count',res.recordCount+'건');
+    $('issuesBox').hidden=!res.issues.length;
+    const ul=$('issues');ul.textContent='';
+    res.issues.forEach(c=>{const li=document.createElement('li');const code=document.createElement('code');code.textContent=c;li.append(code,' — '+(CODES[c]||''));ul.append(li)});
+    const tb=$('tbody');tb.textContent='';
+    if(!res.rows.length){const tr=tb.insertRow();const td=tr.insertCell();td.colSpan=6;td.className='empty';td.textContent='표시할 기록 없음';}
+    res.rows.forEach(r=>{
+      const tr=tb.insertRow();
+      [r.kstDate,r.value==null?'—':r.value,r.unit??'—',r.observedAt??'—'].forEach(v=>{tr.insertCell().textContent=v});
+      const c=tr.insertCell();
+      if(typeof r.sourceUrl==='string'&&/^https:\/\//.test(r.sourceUrl)){const a=document.createElement('a');a.href=r.sourceUrl;a.target='_blank';a.rel='noopener noreferrer';a.textContent='Open-Meteo ↗';c.append(a)}else c.textContent='—';
+      const s=tr.insertCell();s.className=r.ok?'good':'bad';s.textContent=r.ok?'PASS':'FAIL '+r.issues.join(', ');
+    });
+    set('src','데이터 출처: '+srcLabel);
+  }
+  async function load(){
+    const tries=['../t04/data/observations.json',RAW];
+    for(const url of tries){
+      try{const r=await fetch(url,{cache:'no-store'});if(!r.ok)throw new Error(r.status);
+        render(window.T05Audit.analyzeObservations(await r.json()),url);return;}catch(e){}
+    }
+    render({status:'FAIL',recordCount:0,dates:[],delta:null,gapDays:null,comparisonLabel:'검증 실패',issues:['LOAD_ERROR'],rows:[]},'불러오기 실패');
+  }
+  load();
+})();
+</script>
+</body>
+</html>
