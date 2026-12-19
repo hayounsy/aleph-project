@@ -1,0 +1,41 @@
+name: T05 frozen 10-test regression (independent CI)
+
+on:
+  push:
+    paths:
+      - ".github/workflows/t05-frozen-regression.yml"
+      - "t05/audit-core.js"
+      - "t05/tests/frozen.test.cjs"
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  frozen-tests:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - name: Checkout public source
+        uses: actions/checkout@v4
+
+      - name: Set up Node.js 22
+        uses: actions/setup-node@v4
+        with:
+          node-version: "22"
+
+      - name: Verify fixed test and T04 data blobs are unchanged
+        shell: bash
+        run: |
+          set -euo pipefail
+          test "$(git hash-object t05/tests/frozen.test.cjs)" = "cde3fdc757ebf779e48adb2712a01d88328c4e0f"
+          test "$(git hash-object t04/data/observations.json)" = "c040019ac6d32a49de22101336f68a4dbbaf7453"
+          echo "Frozen tests and original real data blob IDs match."
+
+      - name: Execute the 10 fixed tests in Node.js
+        run: node --test t05/tests/frozen.test.cjs
+
+      - name: Distinguish CI result from AI B independent execution
+        run: |
+          echo "These tests ran in GitHub Actions CI, not inside the Gemini chat."
+          echo "AI B must separately review this evidence and report what it verified."
