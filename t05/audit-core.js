@@ -22,6 +22,7 @@
     var m = /^(\d{4}-\d{2}-\d{2})T(\d{2}):(\d{2}):(\d{2})(?:\.\d+)?(Z|[+-](\d{2}):(\d{2}))$/.exec(s);
     if (!m || parseDate(m[1]) === null) return null;
     if (+m[2] > 23 || +m[3] > 59 || +m[4] > 59) return null;
+    if (m[5] !== 'Z' && (+m[6] > 23 || +m[7] > 23 && +m[7] > 59)) return null;
     if (m[5] !== 'Z' && (+m[6] > 23 || +m[7] > 59)) return null;
     var ms = Date.parse(s);
     return Number.isFinite(ms) ? ms : null;
@@ -88,7 +89,7 @@
     var sorted = list.slice().sort(function (a, b) { return a.kstDate < b.kstDate ? -1 : 1; });
     result.status = 'PASS';
     result.delta = Math.round((sorted[1].value - sorted[0].value) * 10) / 10 || 0;
-    result.gapDays = (parseDate(dates[1]) - parseDate(dates[0])) / DAY_MS;
+    result.gapDays = (parseDate(sorted[1].kstDate) - parseDate(sorted[0].kstDate)) / DAY_MS;
     result.comparisonLabel = result.gapDays === 1 ? '전일 대비' : result.gapDays + '일 간격 비교';
     return result;
   }
