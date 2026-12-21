@@ -1,0 +1,36 @@
+name: T05 redo frozen checks (independent GitHub CI)
+
+on:
+  push:
+    branches: [t05-redo-20261221]
+    paths:
+      - ".github/workflows/t05-redo-frozen.yml"
+      - "t05/audit-core.js"
+      - "t05/index.html"
+      - "t05/tests/frozen.test.cjs"
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  frozen:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: "22"
+      - name: Assert immutable files
+        shell: bash
+        run: |
+          set -euo pipefail
+          test "$(git hash-object t05/tests/frozen.test.cjs)" = "cde3fdc757ebf779e48adb2712a01d88328c4e0f"
+          test "$(git hash-object t05/FROZEN_SPEC.md)" = "6b3882526d71ded57f64f7fada45e40f669248fe"
+          test "$(git hash-object t04/data/observations.json)" = "c040019ac6d32a49de22101336f68a4dbbaf7453"
+          echo "Frozen specification, fixed tests, and original T04 data unchanged."
+      - name: Run the ten frozen cases
+        run: node --test t05/tests/frozen.test.cjs
+      - name: Provenance notice
+        run: echo "This is independent GitHub CI, NOT an execution inside Gemini AI B."
