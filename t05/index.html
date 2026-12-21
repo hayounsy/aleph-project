@@ -1,0 +1,245 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>공개 데이터 검증·비교 보고서 | ALEPH T05</title>
+<style>
+:root{color-scheme:light dark;--bg:#f3f6f8;--surface:#fff;--ink:#142634;--muted:#536775;--line:#c5d1d9;--ok:#08735a;--bad:#b3261e;--wait:#8a5a00;--link:#1259a7}
+@media (prefers-color-scheme:dark){:root{--bg:#0e1922;--surface:#152430;--ink:#e8f0f5;--muted:#9db0bd;--line:#334a5a;--ok:#62d6b4;--bad:#ff928a;--wait:#f0c46c;--link:#8cc2ff}}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 system-ui,"Apple SD Gothic Neo","Noto Sans KR",sans-serif;word-break:keep-all}
+main{max-width:1040px;margin:auto;padding:32px 20px 64px}
+a{color:var(--link)}a:focus-visible,[tabindex]:focus-visible{outline:3px solid var(--link);outline-offset:3px}
+h1{font-size:1.75rem;line-height:1.3;margin:0 0 8px}h2{font-size:1.15rem;margin:40px 0 12px}
+p{margin:0 0 8px}.muted{color:var(--muted)}
+.PASS{color:var(--ok)}.FAIL{color:var(--bad)}.INSUFFICIENT{color:var(--wait)}
+#verdict{margin-top:24px;background:var(--surface);border:1px solid var(--line);border-top:6px solid currentColor;padding:20px 24px}
+#verdict .body{color:var(--ink)}
+#status{font-size:2.25rem;font-weight:800;line-height:1.2}
+dl{display:flex;flex-wrap:wrap;gap:16px 48px;margin:16px 0 0}dt{color:var(--muted);font-size:.875rem}dd{margin:0;font-size:1.5rem;font-weight:700;font-variant-numeric:tabular-nums}
+#timeline{display:flex;gap:6px;list-style:none;margin:0;padding:0}
+#timeline li{flex:1;min-width:0;background:var(--surface);border:2px solid var(--ink);padding:12px 8px;text-align:center}
+#timeline li.empty{border:2px dashed var(--line);background:none;color:var(--muted)}
+#timeline strong{display:block;font-size:1.25rem}
+.scroll{overflow-x:auto;background:var(--surface);border:1px solid var(--line)}
+table{width:100%;border-collapse:collapse;font-size:.875rem;font-variant-numeric:tabular-nums}
+th,td{text-align:left;padding:10px 12px;border-bottom:1px solid var(--line);vertical-align:top;white-space:nowrap}
+th{color:var(--muted);font-weight:600}td.wrap{white-space:normal;overflow-wrap:anywhere;min-width:180px}
+#issues li{color:var(--bad)}code{font-size:.875em;overflow-wrap:anywhere}
+</style>
+</head>
+<body>
+<main>
+  <h1>공개 데이터 검증·비교 보고서</h1>
+  <p class="muted">대구 고정 좌표의 2m 기온 실제 KST 기록 2건을 원천, 단위, 시각, 값 기준으로 대조합니다. Open-Meteo의 현재값은 관측소 실측이 아닌 모델 기반 값일 수 있습니다.</p>
+
+  <section id="verdict" aria-live="polite">
+    <div id="status">불러오는 중</div>
+    <div class="body">
+      <p id="summary">기록을 읽고 있습니다.</p>
+      <dl>
+        <div><dt>기온 변화 (최신 − 이전)</dt><dd id="delta">—</dd></div>
+        <div><dt>비교 방식</dt><dd id="label">—</dd></div>
+        <div><dt>날짜 간격</dt><dd id="gap">—</dd></div>
+      </dl>
+    </div>
+  </section>
+
+  <h2>날짜 간격</h2>
+  <ol id="timeline"></ol>
+  <p id="timelineNote" class="muted"></p>
+
+  <h2>기록 대조표</h2>
+  <div class="scroll" tabindex="0" role="region" aria-label="기록 대조표">
+    <table>
+      <thead><tr><th>KST 날짜</th><th>저장값</th><th>원본값</th><th>관측 시각</th><th>조회 시각</th><th>원천</th><th>행 판정</th></tr></thead>
+      <tbody id="rows"></tbody>
+    </table>
+  </div>
+
+  <h2>검사 항목</h2>
+  <div class="scroll"><table><thead><tr><th>항목</th><th>기준</th><th>판정</th></tr></thead><tbody id="checks"></tbody></table></div>
+
+  <h2>오류</h2>
+  <ul id="issues"><li>확인 전</li></ul>
+
+  <p class="muted" id="origin"></p>
+  <p><a href="../t04/index.html">T04 DAYMARK 대시보드로 이동</a></p>
+</main>
+<script src="./audit-core.js"></script>
+<script>
+(function () {
+  'use strict';
+  var LOCAL = '../t04/data/observations.json';
+  var RAW = 'https://raw.githubusercontent.com/hayounsy/aleph-project/main/t04/data/observations.json';
+  var SOURCE = window.T05Audit.SOURCE_URL;
+  var MESSAGES = {
+    INVALID_PAYLOAD: '데이터 구조에 records 배열이 없습니다.',
+    INVALID_RECORD: '기록 행이 객체가 아닙니다.',
+    NOT_REAL_OBSERVATIONS: '실제 관측 기록으로 표시된 데이터가 아닙니다.',
+    TOO_MANY_RECORDS: '기록이 2행을 초과합니다.',
+    DUPLICATE_DATE: '같은 KST 날짜가 두 번 있습니다.',
+    SOURCE_URL_MISMATCH: '원천 URL이 고정 공개 API와 다릅니다.',
+    UNIT_MISMATCH: '단위가 °C가 아닙니다.',
+    INVALID_VALUE: '기온 값이 숫자가 아닙니다.',
+    RAW_VALUE_MISMATCH: '저장값이 원본 응답의 기온과 다릅니다.',
+    INVALID_TIMESTAMP: '관측 시각 또는 조회 시각 형식이 잘못되었습니다.',
+    RAW_TIME_MISMATCH: '저장한 관측 시각이 원본 응답의 시각과 다릅니다.',
+    TIMEZONE_MISMATCH: '시간대가 Asia/Seoul이 아닙니다.',
+    INVALID_DATE: '기록 날짜가 올바른 YYYY-MM-DD가 아닙니다.',
+    KST_DATE_MISMATCH: '기록 날짜가 조회 시각의 KST 날짜와 다릅니다.'
+  };
+  var CHECKS = [
+    ['원천', '고정 Open-Meteo API URL과 완전 일치', ['SOURCE_URL_MISMATCH', 'NOT_REAL_OBSERVATIONS']],
+    ['단위', '저장 단위와 원본 단위가 °C', ['UNIT_MISMATCH']],
+    ['값', '저장값이 원본 temperature_2m과 동일', ['RAW_VALUE_MISMATCH', 'INVALID_VALUE']],
+    ['시각', 'RFC3339 형식, Asia/Seoul, 원본 시각과 동일', ['INVALID_TIMESTAMP', 'RAW_TIME_MISMATCH', 'TIMEZONE_MISMATCH']],
+    ['날짜·행 수', 'KST 날짜 일치, 중복 없음, 2행 이하', ['INVALID_DATE', 'KST_DATE_MISMATCH', 'DUPLICATE_DATE', 'TOO_MANY_RECORDS']]
+  ];
+  var $ = function (id) { return document.getElementById(id); };
+
+  function el(tag, text, className) {
+    var node = document.createElement(tag);
+    if (text !== undefined) node.textContent = text;
+    if (className) node.className = className;
+    return node;
+  }
+  function show(v) { return v === undefined || v === null || v === '' ? '없음' : String(v); }
+  function num(v) { return typeof v === 'number' && Math.round(v * 10) / 10 === v ? v.toFixed(1) : show(v); }
+  function kst(s) {
+    var d = new Date(s);
+    if (typeof s !== 'string' || isNaN(d.getTime())) return show(s);
+    return new Intl.DateTimeFormat('sv-SE', { timeZone: 'Asia/Seoul', dateStyle: 'short', timeStyle: 'medium' }).format(d) + ' KST';
+  }
+  function signed(n) { return (n > 0 ? '+' : n < 0 ? '−' : '±') + Math.abs(n).toFixed(1) + '°C'; }
+  function statusWord(s) { return s === 'INSUFFICIENT' ? '기록 부족' : s; }
+
+  function slot(title, sub, empty) {
+    var li = el('li', undefined, empty ? 'empty' : '');
+    li.appendChild(el('strong', title));
+    li.appendChild(el('span', sub));
+    $('timeline').appendChild(li);
+  }
+
+  function renderTimeline(result, records) {
+    $('timeline').textContent = '';
+    if (result.status !== 'PASS') {
+      $('timelineNote').textContent = '두 기록이 모두 검증을 통과해야 날짜 간격을 표시합니다.';
+      return;
+    }
+    var sorted = records.slice().sort(function (a, b) { return a.kstDate < b.kstDate ? -1 : 1; });
+    var short = function (d) { return d.slice(5).replace('-', '/'); };
+    var start = Date.parse(sorted[0].kstDate + 'T00:00:00Z');
+    slot(short(sorted[0].kstDate), sorted[0].value.toFixed(1) + '°C');
+    if (result.gapDays > 5) slot('…', (result.gapDays - 1) + '일 기록 없음', true);
+    else for (var i = 1; i < result.gapDays; i++) slot(short(new Date(start + i * 86400000).toISOString().slice(0, 10)), '기록 없음', true);
+    slot(short(sorted[1].kstDate), sorted[1].value.toFixed(1) + '°C');
+    $('timelineNote').textContent = result.gapDays === 1
+      ? '연속한 두 날짜를 비교한 전일 대비 값입니다.'
+      : '전일 대비가 아닙니다. ' + result.gapDays + '일 떨어진 두 기록을 비교한 값입니다.';
+  }
+
+  function renderRows(payload, records) {
+    $('rows').textContent = '';
+    records.slice().sort(function (a, b) {
+      return String(a && a.kstDate).localeCompare(String(b && b.kstDate));
+    }).forEach(function (record) {
+      var r = record || {};
+      var current = (r.raw && r.raw.current) || {};
+      // 같은 엔진에 한 행만 넣어 행 단위 판정을 얻는다.
+      var one = window.T05Audit.analyzeObservations(Object.assign({}, payload, { records: [record] }));
+      var tr = el('tr');
+      [show(r.kstDate), num(r.value) + ' ' + show(r.unit), num(current.temperature_2m), kst(r.observedAt), kst(r.fetchedAt)]
+        .forEach(function (text) { tr.appendChild(el('td', text)); });
+      var source = el('td', undefined, 'wrap');
+      if (r.sourceUrl === SOURCE) {
+        var a = el('a', 'Open-Meteo 원천 API');
+        a.href = SOURCE; a.target = '_blank'; a.rel = 'noopener noreferrer';
+        source.appendChild(a);
+      } else source.textContent = '불일치: ' + show(r.sourceUrl);
+      tr.appendChild(source);
+      var verdict = el('td', undefined, 'wrap ' + (one.issues.length ? 'FAIL' : 'PASS'));
+      verdict.textContent = one.issues.length ? 'FAIL: ' + one.issues.join(', ') : 'PASS';
+      tr.appendChild(verdict);
+      $('rows').appendChild(tr);
+    });
+    if (!records.length) emptyRow('rows', 7, '표시할 기록이 없습니다.');
+  }
+
+  function emptyRow(id, span, text) {
+    var tr = el('tr'), td = el('td', text);
+    td.colSpan = span; tr.appendChild(td);
+    $(id).textContent = ''; $(id).appendChild(tr);
+  }
+
+  function renderChecks(result, hasRecords) {
+    $('checks').textContent = '';
+    CHECKS.forEach(function (check) {
+      var failed = check[2].filter(function (c) { return result.issues.indexOf(c) !== -1; });
+      var checked = hasRecords && result.issues.indexOf('INVALID_PAYLOAD') === -1 && result.issues.indexOf('INVALID_RECORD') === -1;
+      var state = failed.length ? 'FAIL' : checked ? 'PASS' : '확인 불가';
+      var tr = el('tr');
+      tr.appendChild(el('td', check[0]));
+      tr.appendChild(el('td', check[1], 'wrap'));
+      tr.appendChild(el('td', state, failed.length ? 'FAIL' : checked ? 'PASS' : 'INSUFFICIENT'));
+      $('checks').appendChild(tr);
+    });
+  }
+
+  function render(payload) {
+    var result = window.T05Audit.analyzeObservations(payload);
+    var records = payload && Array.isArray(payload.records) ? payload.records : [];
+    var pass = result.status === 'PASS';
+    $('verdict').className = result.status;
+    $('status').textContent = statusWord(result.status);
+    $('summary').textContent = pass
+      ? '기록 ' + result.recordCount + '건(' + result.dates.join(', ') + ')이 모든 검사를 통과했습니다.'
+      : result.status === 'FAIL'
+        ? '검증에 실패해 온도 차와 날짜 간격을 계산하지 않았습니다. 아래 표의 값은 검증된 값이 아닙니다.'
+        : '비교하려면 서로 다른 KST 날짜의 기록 2건이 필요합니다. 현재 ' + result.recordCount + '건입니다.';
+    $('delta').textContent = pass ? signed(result.delta) : '—';
+    $('label').textContent = result.comparisonLabel;
+    $('gap').textContent = pass ? result.gapDays + '일' : '—';
+    renderTimeline(result, records);
+    renderRows(payload, records);
+    renderChecks(result, records.length > 0);
+    $('issues').textContent = '';
+    if (!result.issues.length) $('issues').appendChild(el('li', '발견된 오류가 없습니다.')).style.color = 'inherit';
+    result.issues.forEach(function (code) {
+      var li = el('li', (MESSAGES[code] || '알 수 없는 오류') + ' ');
+      li.appendChild(el('code', code));
+      $('issues').appendChild(li);
+    });
+  }
+
+  function renderLoadError(message) {
+    $('verdict').className = 'FAIL';
+    $('status').textContent = '불러오기 실패';
+    $('summary').textContent = '데이터를 읽지 못해 검증하지 않았습니다. 네트워크를 확인하고 새로고침하세요.';
+    $('label').textContent = '검증 실패';
+    emptyRow('rows', 7, '표시할 기록이 없습니다.');
+    emptyRow('checks', 3, '확인 불가');
+    $('issues').textContent = '';
+    $('issues').appendChild(el('li', message));
+  }
+
+  function load(url) {
+    return fetch(url, { cache: 'no-store' }).then(function (res) {
+      if (!res.ok) throw new Error('HTTP ' + res.status);
+      return res.json();
+    }).then(function (data) { return { data: data, url: url }; });
+  }
+
+  // 같은 저장소 파일을 먼저 읽고, 읽지 못할 때만 공개 raw 주소를 사용한다.
+  load(LOCAL).catch(function () { return load(RAW); }).then(function (loaded) {
+    render(loaded.data);
+    var a = el('a', loaded.url);
+    a.href = loaded.url;
+    $('origin').textContent = '읽은 데이터 파일: ';
+    $('origin').appendChild(a);
+  }).catch(function (error) { renderLoadError('데이터 불러오기 오류: ' + error.message); });
+})();
+</script>
+</body>
+</html>
