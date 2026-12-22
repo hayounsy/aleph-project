@@ -1,0 +1,39 @@
+name: T06 Plan-Do-See database and API tests
+
+on:
+  push:
+    branches: [t06-pds-20261222]
+    paths:
+      - 't06/**'
+      - '.github/workflows/t06-pds-tests.yml'
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  sqlite-api:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    defaults:
+      run:
+        working-directory: t06
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - name: Syntax check
+        run: |
+          node --check src/worker.js
+          node --check public/app.js
+          node --check scripts/preview.mjs
+      - name: Local SQLite integration tests
+        run: npm test
+      - name: Public data and immutable source guard
+        run: |
+          test -f contracts/pds-schema-v2.json
+          test -f migrations/0001_initial.sql
+          test -f public/index.html
+          ! grep -rEi --exclude='*.test.mjs' '(-----BEGIN.{0,20}PRIVATE KEY-----|ghp_[A-Za-z0-9]{20,}|sb_secret_[A-Za-z0-9]{20,}|sk-[A-Za-z0-9]{25,})' public src migrations contracts
+          echo 'No matching credential patterns in delivered T06 source.'
