@@ -1,0 +1,106 @@
+<!doctype html>
+<html lang="ko">
+<head>
+  <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta name="theme-color" content="#142b37">
+  <meta name="description" content="ALEPH T06 · 서버 데이터베이스 기반 Plan–Do–See 다이어리">
+  <title>Plan · Do · See | ALEPH T06</title>
+  <link rel="stylesheet" href="./style.css">
+  <script src="./app.js" defer></script>
+</head>
+<body>
+  <a class="skip" href="#content">본문으로 이동</a>
+  <div class="privacy" role="alert"><strong>공개 운영 안내</strong> 지금은 로그인이 없어 링크를 아는 사람은 누구나 볼 수 있습니다. 남이 봐도 괜찮은 내용만 넣으세요.</div>
+  <header class="top">
+    <div class="brand"><span class="brand-icon">PDS</span><div><small>ALEPH STUDIO · T06</small><h1>Plan · Do · See</h1></div></div>
+    <div class="top-actions"><span id="dbStatus" class="status" role="status">DB 확인 중</span><a class="button button-ghost" href="/api/export" id="export">전체 JSON 내보내기</a></div>
+  </header>
+  <div class="layout">
+    <aside class="sidebar" aria-label="계획 목록">
+      <div class="section-heading"><h2>나의 계획</h2><button type="button" id="newPlan" class="button button-small">+ 새 계획</button></div>
+      <div id="planList" class="plan-list" aria-live="polite"><p class="muted">불러오는 중…</p></div>
+      <div class="sidebar-note"><span class="dot"></span> 기록은 브라우저가 아니라 서버 D1 데이터베이스에 저장됩니다. 접근 제어는 T07에서 적용합니다.</div>
+    </aside>
+    <main id="content">
+      <section class="hero">
+        <div><p class="eyebrow">성장하는 일상의 데이터</p><h2 id="heroTitle">오늘의 계획을 기록하세요</h2><p id="heroSubtitle">계획의 변화, 실제 실행, 다음 개선을 한 곳에서 연결합니다.</p></div>
+        <div class="hero-progress"><span id="progress">—</span><small>할 일 완료율</small></div>
+      </section>
+      <nav class="tabs" aria-label="기능 선택">
+        <button type="button" data-tab="plan" class="active" aria-selected="true">01 계획 <span>Plan</span></button>
+        <button type="button" data-tab="tasks" aria-selected="false">02 할 일 <span>Tasks</span></button>
+        <button type="button" data-tab="do" aria-selected="false">03 실행 <span>Do</span></button>
+        <button type="button" data-tab="see" aria-selected="false">04 회고 <span>See</span></button>
+      </nav>
+      <p id="message" role="status" aria-live="polite" class="message" hidden></p>
+      <section id="tab-plan" class="panel" aria-labelledby="planHeading">
+        <div class="panel-title"><div><p class="eyebrow">계획의 기준</p><h3 id="planHeading">계획 등록·수정</h3></div><span class="tag">수정 전 내용 보존</span></div>
+        <form id="planForm" class="form-grid">
+          <label class="wide">계획명<input name="title" maxlength="120" required placeholder="예: 이번 주 보안 학습"></label>
+          <label>시작일(KST)<input name="period_start" type="date" required></label>
+          <label>종료일(KST)<input name="period_end" type="date" required></label>
+          <label>우선순위<select name="priority"><option value="high">높음</option><option value="medium" selected>보통</option><option value="low">낮음</option></select></label>
+          <label>계획 예상 시간(분)<input name="estimated_minutes" type="number" min="0" max="100000" value="120" required></label>
+          <label class="wide">성공 기준<textarea name="success_criteria" maxlength="500" required rows="3" placeholder="완료 여부를 확인할 수 있는 구체적 기준"></textarea></label>
+          <div class="wide form-actions"><button class="button" type="submit" id="savePlan">계획 저장</button><button type="button" class="button button-ghost" id="resetPlan">새 계획 작성으로 전환</button></div>
+        </form>
+        <div class="subheading"><h4>수정 이력</h4><small>최초 계획을 포함해 모든 버전이 서버에 보존됩니다.</small></div>
+        <div id="revisions" class="records"><p class="muted">계획을 선택하면 이력이 표시됩니다.</p></div>
+      </section>
+      <section id="tab-tasks" class="panel" hidden aria-labelledby="taskHeading">
+        <div class="panel-title"><div><p class="eyebrow">계획에 속한 실제 할 일</p><h3 id="taskHeading">할 일 만들기·수정</h3></div><span class="tag">CRUD · 필터 · 정렬</span></div>
+        <form id="taskForm" class="form-grid">
+          <input type="hidden" name="id">
+          <label class="wide">할 일 이름<input name="title" maxlength="160" required placeholder="실제로 하려는 행동"></label>
+          <label>마감일(KST)<input name="due_date" type="date" required></label>
+          <label>예상 시간(분)<input name="estimated_minutes" type="number" min="0" max="100000" value="30" required></label>
+          <label>우선순위<select name="priority"><option value="high">높음</option><option value="medium" selected>보통</option><option value="low">낮음</option></select></label>
+          <label>태그<input name="tag" maxlength="35" placeholder="예: 공부"></label>
+          <div class="wide form-actions"><button class="button" type="submit" id="saveTask">할 일 저장</button><button type="button" class="button button-ghost" id="resetTask">수정 취소</button></div>
+        </form>
+        <div class="subheading"><h4>할 일 목록</h4><small id="sortExplanation">마감일 오름차순 → 생성일 → ID</small></div>
+        <div class="filters">
+          <label>검색<input id="search" type="search" placeholder="할 일 제목 검색"></label>
+          <label>상태<select id="state"><option value="all">전체</option><option value="open">진행 중</option><option value="completed">완료</option><option value="overdue">지연</option><option value="blocked">막힘 기록</option></select></label>
+          <label>태그<input id="tagFilter" placeholder="전체 태그"></label>
+          <label>우선순위<select id="priorityFilter"><option value="">전체</option><option value="high">높음</option><option value="medium">보통</option><option value="low">낮음</option></select></label>
+          <label>정렬<select id="sort"><option value="due_asc">마감일 빠른 순</option><option value="due_desc">마감일 늦은 순</option><option value="priority">우선순위 높은 순</option><option value="newest">최근 생성 순</option><option value="oldest">오래된 순</option><option value="title">이름순</option></select></label>
+        </div>
+        <div id="taskList" class="task-list"><p class="muted">계획을 선택하세요.</p></div>
+      </section>
+      <section id="tab-do" class="panel" hidden aria-labelledby="doHeading">
+        <div class="panel-title"><div><p class="eyebrow">예상과 실제를 분리</p><h3 id="doHeading">실행 기록 남기기</h3></div><span class="tag">시작 · 종료 · 막힘</span></div>
+        <form id="doForm" class="form-grid">
+          <label class="wide">기록할 할 일<select id="doTask" name="task_id" required><option value="">할 일부터 등록하세요</option></select></label>
+          <label>실제 시작 시각(KST)<input type="datetime-local" name="started_at" required></label>
+          <label>실제 종료 시각(KST)<input type="datetime-local" name="ended_at" required></label>
+          <label class="wide">막힘 사유 (없으면 비워 두세요)<textarea name="blocker" maxlength="500" rows="2" placeholder="진행 중 실제로 막혔던 이유만 기록"></textarea></label>
+          <div class="wide form-actions"><button class="button" type="submit">실제 실행 기록 저장</button><span class="muted">실제 시간은 두 시각으로 자동 계산하며 계획 시간을 변경하지 않습니다.</span></div>
+        </form>
+        <div class="subheading"><h4>저장된 실행 기록</h4><small>선택한 할 일에 연결된 기록</small></div>
+        <div id="executionList" class="records"><p class="muted">할 일을 선택하세요.</p></div>
+      </section>
+      <section id="tab-see" class="panel" hidden aria-labelledby="seeHeading">
+        <div class="panel-title"><div><p class="eyebrow">근거를 클릭할 수 있는 회고</p><h3 id="seeHeading">데이터로 돌아보기</h3></div><span class="tag">서울 시간 기준 집계</span></div>
+        <p class="muted" id="todayBasis">기준 날짜 확인 중</p>
+        <div class="metric-grid" id="metrics">
+          <button data-metric="all"><small>계획한 할 일</small><strong id="mAll">0</strong><span>건 · 근거 보기</span></button>
+          <button data-metric="completed"><small>완료</small><strong id="mCompleted">0</strong><span>건 · 근거 보기</span></button>
+          <button data-metric="overdue"><small>지연</small><strong id="mOverdue">0</strong><span>건 · 근거 보기</span></button>
+          <button data-metric="blocked"><small>막힘 경험</small><strong id="mBlocked">0</strong><span>건 · 근거 보기</span></button>
+          <button data-metric="estimated"><small>예상 시간</small><strong id="mEstimated">0</strong><span>분 · 근거 보기</span></button>
+          <button data-metric="actual"><small>실제 시간</small><strong id="mActual">0</strong><span>분 · 근거 보기</span></button>
+        </div>
+        <p class="delta" id="delta">예상 대비 실제 차이: 0분</p>
+        <div class="subheading"><h4 id="basisTitle">집계의 근거 기록</h4><small>숫자를 클릭해 원본 할 일을 확인하세요.</small></div>
+        <div id="basis" class="records"><p class="muted">집계 항목을 선택하세요.</p></div>
+        <div class="review-box"><h4>다음 계획에 반영할 개선점</h4>
+          <form id="reviewForm"><label class="wide">이번 회고에서 확인한 개선점 한 가지<textarea name="improvement" maxlength="500" rows="3" required placeholder="예: 예상 시간을 실제 실행 결과에 맞춰 조정하겠다"></textarea></label><div class="form-actions"><button class="button" type="submit">회고 저장</button><button class="button button-ghost" type="button" id="nextFromReview">개선점을 다음 계획에 연결</button></div></form>
+          <div id="nextPlanLinks" class="records"></div>
+        </div>
+      </section>
+      <footer>Plan · Do · See · ALEPH T06 · 데이터는 서버 D1에 저장 · 개인 정보와 비밀값을 기록하지 마세요.</footer>
+    </main>
+  </div>
+</body>
+</html>

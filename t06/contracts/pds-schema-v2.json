@@ -1,0 +1,27 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "ALEPH T06 PDS server storage contract v2",
+  "schemaVersion": 2,
+  "database": "Cloudflare D1 (SQLite dialect), server-side persistent",
+  "tables": {
+    "plans": {"pk": "id", "columns": {"id": "TEXT UUID", "title": "TEXT", "period_start": "YYYY-MM-DD KST", "period_end": "YYYY-MM-DD KST", "priority": "high|medium|low", "success_criteria": "TEXT", "estimated_minutes": "INTEGER minute", "source_review_id": "nullable FK reviews.id", "created_at": "RFC3339 UTC", "updated_at": "RFC3339 UTC"}},
+    "plan_revisions": {"pk": "id", "foreign_keys": ["plan_id -> plans.id"], "unique": ["plan_id,version"], "note": "Append-only snapshots of original and every updated plan; never overwritten", "columns": {"version": "integer 1+", "title": "TEXT", "period_start": "YYYY-MM-DD", "period_end": "YYYY-MM-DD", "priority": "high|medium|low", "success_criteria": "TEXT", "estimated_minutes": "INTEGER minute", "recorded_at": "RFC3339 UTC"}},
+    "tasks": {"pk": "id", "foreign_keys": ["plan_id -> plans.id"], "note": "soft deleted with deleted_at; excluded from all review metrics", "columns": {"title": "TEXT", "due_date": "YYYY-MM-DD KST", "priority": "high|medium|low", "tag": "TEXT", "estimated_minutes": "INTEGER minute", "completed": "INTEGER boolean", "completed_at": "RFC3339 UTC or null", "deleted_at": "RFC3339 UTC or null"}},
+    "completions": {"pk": "task_id", "foreign_keys": ["task_id -> tasks.id"], "note": "Unique task primary key prevents duplicate completion events"},
+    "executions": {"pk": "id", "foreign_keys": ["task_id -> tasks.id"], "columns": {"started_at": "RFC3339 UTC", "ended_at": "RFC3339 UTC", "actual_minutes": "INTEGER minute (derived from timestamps)", "blocker": "TEXT or empty"}},
+    "reviews": {"pk": "id", "unique": ["plan_id"], "foreign_keys": ["plan_id -> plans.id"], "columns": {"improvement": "TEXT", "created_at": "RFC3339 UTC", "updated_at": "RFC3339 UTC"}}
+  },
+  "relations": ["plans 1:N tasks", "plans 1:N plan_revisions", "tasks 1:N executions", "tasks 1:0..1 completions", "plans 1:0..1 reviews", "reviews 1:N plans via source_review_id"],
+  "dateRules": {
+    "deadlineAndPlanPeriod": "KST local calendar YYYY-MM-DD (Asia/Seoul)",
+    "createdAndExecutions": "ISO-8601 UTC with Z; UI displays Asia/Seoul",
+    "overdue": "task.completed=0 AND due_date < current KST date AND task.deleted_at IS NULL",
+    "completed": "tasks.completed current value; completed tasks are never also overdue",
+    "blocked": "count distinct active task ids having >=1 execution with nonempty trimmed blocker",
+    "expectedMinutes": "sum active tasks.estimated_minutes; zero when none",
+    "actualMinutes": "sum executions.actual_minutes for active plan tasks; zero when none",
+    "deltaMinutes": "actualMinutes - expectedMinutes",
+    "noFixtures": "No invented real completion/execution events; user enters actual records"
+  },
+  "privacy": "No login until T07; anyone knowing URL can view/edit/delete. No personal or secret data."
+}
