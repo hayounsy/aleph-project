@@ -7,8 +7,8 @@
 ## 제출 URL
 
 - **공개 결과물:** https://aleph-t08-passkey-room.hayounsy-pds.workers.dev
-- **소스 저장소의 예정 주소:** https://github.com/hayounsy/aleph-project/tree/t08-passkey-20261230/t08
-  **주의:** 이 문서 작성 시점에는 저장소 `t08/` 업로드가 확인되지 않았습니다. 공개 저장소 업로드와 시크릿 창 확인 후에만 소스 주소로 제출합니다.
+- **소스 저장소 (게시 완료):** https://github.com/hayounsy/aleph-project/tree/t08-passkey-20261230/t08
+  **검증:** 2026-12-30 GitHub 커밋 `d5ed24d38e7c46dd677dc9237a514fa382fca28b`에서 T08 파일 19개가 업로드된 것을 확인했습니다. 비로그인 시크릿 창 접근은 별도로 확인해야 합니다.
 - **심사 범위:** 공개 소개 페이지 `/`와 잠금 화면 `/private/`. 심사자에게 초대권이나 패스키를 요구하지 않습니다.
 
 ## ① 무엇으로 붙였나
@@ -124,7 +124,7 @@ OWNER OVERRIDE /api/private?owner=reviewer-demo response.account=owner-demo item
 | 기준 | 상태 | 남은 증거 |
 |---|---|---|
 | C01, C10 | 확인 | Workers HTTPS·공개 홈페이지 200 |
-| C02, C03 | **대기** | GitHub `t08/` 소스 업로드 후 시크릿 창 확인 |
+| C02, C03 | 원격 소스 업로드 확인 | 시크릿 창에서 비로그인 공개 여부 확인 필요 |
 | C11~C17 | 대부분 확인 | T01 공개 내용 및 잠김 화면 캡처 정리 |
 | C18 | **대기** | 비로그인 HTML/JS/응답 본문 검사 |
 | C19~C24 | 부분 확인 | 등록 요청 마스킹 및 공개키 접두부 자료 보강 |
