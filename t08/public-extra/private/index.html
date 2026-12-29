@@ -1,0 +1,23 @@
+<!doctype html>
+<html lang="ko"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="robots" content="noindex"><meta name="referrer" content="no-referrer"><title>Private Room | SY Portfolio</title><link rel="stylesheet" href="/private/private.css"><script src="/private/private.js" defer></script></head>
+<body>
+<header class="top"><a href="/" class="wordmark">SY / PORTFOLIO</a><span class="status">T08 · WEBAUTHN</span></header>
+<main class="layout">
+  <div class="intro"><span class="overline">PASSWORDLESS PRIVATE ROOM</span><h1>공개된 소개.<br><em>잠겨 있는 기록.</em></h1><p>이 공간은 패스키 인증 이후에만 가상의 비공개 메모를 서버에서 받습니다. 실제 개인정보는 사용하지 않습니다.</p></div>
+  <section class="panel" aria-labelledby="auth-title"><div class="panel-title"><div><span class="number">01 / AUTHENTICATION</span><h2 id="auth-title">패스키 인증</h2></div><span id="state-badge" class="pill">잠김</span></div>
+    <p id="account" class="account">로그인하지 않았습니다.</p>
+    <div class="action-row"><button id="login" class="primary" type="button">패스키로 로그인</button><button id="logout" class="secondary" type="button" hidden>로그아웃</button></div>
+    <div class="register"><h3>패스키 등록</h3><label for="key-name">패스키 이름</label><input id="key-name" maxlength="40" value="내 첫 패스키" autocomplete="off"><label for="storage">실제 저장 위치 (직접 선택)</label><select id="storage"><option>Windows Hello / 기기</option><option>Google 비밀번호 관리자</option><option>Apple 암호 / iCloud 키체인</option><option>FIDO2 보안 키</option><option>기타 (직접 확인)</option></select><button id="register" class="secondary" type="button">패스키 등록 / 추가</button><p class="hint" id="invite-hint">최초 등록은 운영자가 제공한 일회용 초대 링크로만 가능합니다. 이후에는 로그인된 계정에서 추가 등록할 수 있습니다.</p></div>
+    <p id="notice" class="notice" role="status" aria-live="polite">인증 전에는 비공개 내용을 다운로드하지 않습니다.</p>
+  </section>
+  <section class="panel" aria-labelledby="private-title"><div class="panel-title"><div><span class="number">02 / PRIVATE DATA</span><h2 id="private-title">나만 보는 기록</h2></div><span class="pill locked" id="data-status">서버 접근 제한</span></div>
+    <div id="locked" class="locked-message"><div class="lock-figure" aria-hidden="true">▢</div><h3>비공개 영역은 잠겨 있습니다</h3><p>프로젝트 메모 · 가상 지원처 목록 · 기술 회고 등 3개 이상의 항목은 인증한 뒤에만 제공됩니다.</p><span>API /api/private → HTTP 401</span></div>
+    <div id="unlocked" hidden><div class="row"><strong id="notes-summary">인증 성공</strong><button id="refresh" class="secondary small" type="button">내 자료 다시 조회</button></div><ul id="notes" class="notes"></ul><p class="hint">주소의 다른 계정 값은 무시합니다. 다른 계정 경로에 직접 요청하면 403으로 거절합니다.</p></div>
+  </section>
+  <section class="panel" aria-labelledby="keys-title"><div class="panel-title"><div><span class="number">03 / RECOVERY</span><h2 id="keys-title">등록된 패스키</h2></div><span class="pill">최소 2개 권장</span></div><div id="keys-locked" class="empty">패스키 목록은 로그인 후 확인할 수 있습니다.</div><ul id="keys" class="keys" hidden></ul><p class="hint">마지막 패스키는 삭제할 수 없습니다. 모든 인증 장치를 잃으면 로그인할 수 없으며, 운영자의 별도 신원 확인 후 새로운 초대권을 받아야 합니다. 패스키 동기화 사본은 서로 다른 서버 자격 증명 2개로 계산하지 않습니다.</p></section>
+  <section class="panel" aria-labelledby="evidence-title"><div class="panel-title"><div><span class="number">04 / VERIFICATION</span><h2 id="evidence-title">인증 검증 기록</h2></div><span class="pill">민감 값 비표시</span></div>
+    <p class="hint">요청·응답 HTTP 상태와 질문 값의 일부만 기록합니다. 서명·세션·초대권·개인키는 표시하지 않습니다. 검증용 테스트는 로그인된 상태에서 실행하세요.</p>
+    <div class="test-actions"><button id="compare" class="secondary small" type="button">등록·로그인 질문 비교</button><button id="bad-signature" class="secondary small" type="button">틀린 서명 401 검사</button><button id="replay" class="secondary small" type="button">사용한 질문 409 재사용 검사</button><button id="foreign" class="secondary small" type="button">다른 계정 403 검사</button><button id="copy-evidence" class="secondary small" type="button">기록 복사</button></div>
+    <pre id="evidence" class="evidence" aria-live="polite">아직 수집한 기록이 없습니다.</pre></section>
+  <footer><a href="/">← 공개 소개 페이지로 돌아가기</a><span>학습용 데이터만 사용 · 비밀번호 입력 없음</span></footer>
+</main></body></html>

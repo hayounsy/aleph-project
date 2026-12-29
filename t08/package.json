@@ -1,0 +1,24 @@
+{
+  "name": "aleph-t08-passkey-room",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "description": "SKT ALEPH T08 - WebAuthn passkey room attached to T01",
+  "scripts": {
+    "build": "node scripts/build-public.mjs",
+    "dev": "npm run build && wrangler dev --local",
+    "deploy": "npm run build && wrangler deploy",
+    "db:local": "wrangler d1 migrations apply aleph-t08 --local",
+    "db:remote": "wrangler d1 migrations apply aleph-t08 --remote",
+    "invite:local": "node scripts/create-invites.mjs --local",
+    "invite:remote": "node scripts/create-invites.mjs --remote",
+    "check": "node --test tests/*.test.mjs && node --check src/worker.js && node --check src/auth.js && node --check public-extra/private/private.js",
+    "audit:remote": "wrangler d1 execute aleph-t08 --remote --command \"SELECT action, status, account_id, created_at FROM audit_events ORDER BY created_at DESC LIMIT 30\""
+  },
+  "dependencies": {
+    "@simplewebauthn/server": "13.3.0"
+  },
+  "devDependencies": {
+    "wrangler": "^4.60.0"
+  }
+}

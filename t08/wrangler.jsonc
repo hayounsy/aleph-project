@@ -1,0 +1,28 @@
+{
+    "$schema":  "./node_modules/wrangler/config-schema.json",
+    "name":  "aleph-t08-passkey-room",
+    "main":  "./src/worker.js",
+    "compatibility_date":  "2026-12-20",
+    "compatibility_flags":  [
+                                "nodejs_compat"
+                            ],
+    "workers_dev":  true,
+    "vars":  {
+                 "PUBLIC_ORIGIN":  "https://aleph-t08-passkey-room.hayounsy-pds.workers.dev"
+             },
+    "assets":  {
+                   "directory":  "./dist",
+                   "binding":  "ASSETS",
+                   "run_worker_first":  [
+                                            "/api/*"
+                                        ]
+               },
+    "d1_databases":  [
+                         {
+                             "database_name":  "aleph-t08",
+                             "migrations_dir":  "migrations",
+                             "database_id":  "1a63736f-c992-4278-8bb6-684b0f241f67",
+                             "binding":  "DB"
+                         }
+                     ]
+}
